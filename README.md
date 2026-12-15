@@ -31,7 +31,7 @@ Linux needs a udev rule for `0483:df11`. Both are explained in the install dialo
   Run `node scripts/test-dfu.mjs path/to/firmware.bin` to test a real image.
 - `public/demo/`: the demo page (`/demo/`). It runs the firmware's own code in the browser:
   `dt-h4.wasm`, `dt-lite.wasm` and `dt-fv2.wasm` are the firmware's PC simulators (`tools/sim/dt_sim.c`, `dtl_sim.c`,
-  and `dt_sim.c` built for the F V2) at the release tags (stable; the F V2's newest experimental build until it has
+  and `dt_sim.c` built for the F V2) at the release tags (the Lite one is the Smith chart build, `DT_LITE_SMITH`, rather than the SD card one) (stable; the F V2's newest experimental build until it has
   a stable one), with their test script swapped for `demo/driver.c` and compiled with Emscripten. The units are
   drawn with the same `img/` device art as the install cards, the live screen placed in each drawing's screen window. `versions.json`
   records the tags and the firmware's screen names. `src/demo.js` is the page (jog, touch, and what's on PORT 1).
