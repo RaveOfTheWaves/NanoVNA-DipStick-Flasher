@@ -1,5 +1,5 @@
 {
-  "h4": { "tag": "DT-1.16", "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.16", "views": ["MENU","CHECK","MULTI","GROUPS","BANDS","CAL_SETUP","CAL_STEP","CAL_DONE","SETTINGS","ABOUT","SAVED","TUNE","KEYPAD","CHART","CABLE","HELP","CABLE_TBL","COAXT","ADV"] },
+  "h4": { "tag": "DT-1.17", "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.17", "views": ["MENU","CHECK","MULTI","GROUPS","BANDS","CAL_SETUP","CAL_STEP","CAL_DONE","SETTINGS","ABOUT","SAVED","TUNE","KEYPAD","CHART","CABLE","HELP","CABLE_TBL","COAXT","ADV"] },
   "lite": { "tag": "lite-0.16", "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.16", "views": ["MENU","CHECK","BANDS","TUNE","CHART","CABLE","COAX","CAL_SETUP","CAL_STEP","CAL_DONE","ABOUT","HF","SMITH","KEYPAD","SETTINGS"] },
   "fv2": { "tag": "fv2-0.17", "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv2-0.17", "views": ["MENU","CHECK","MULTI","GROUPS","BANDS","CAL_SETUP","CAL_STEP","CAL_DONE","SETTINGS","ABOUT","SAVED","TUNE","KEYPAD","CHART","CABLE","HELP","CABLE_TBL","COAXT","ADV"] }
 }

@@ -1,36 +1,21 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-15T04:09:18.911Z",
+  "generated": "2026-12-15T13:49:19.267Z",
   "firmware": [
     {
       "device": "h4",
       "variant": "h4",
       "variantLabel": "NanoVNA-H4",
       "channel": "stable",
-      "tag": "DT-1.16",
-      "title": "DipStick DT-1.16 (NanoVNA-H4): MENU at the bottom right, typed target (tested on hardware)",
-      "date": "2026-12-12T13:04:57Z",
-      "file": "NanoVNA-H4_DT-1.16.bin",
-      "path": "/firmware/DT-1.16/NanoVNA-H4_DT-1.16.bin",
-      "size": 146852,
-      "sha256": "246a24ec67ec7ab6c55b02b9ab2f64504c565d65f7f311740c075ba3616d6528",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-1.16",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.16"
-    },
-    {
-      "device": "h4",
-      "variant": "h4",
-      "variantLabel": "NanoVNA-H4",
-      "channel": "test",
-      "tag": "DT-1.17-test4",
-      "title": "DT-1.17 test 4 for the NanoVNA-H4 (test file)",
-      "date": "2026-12-14T20:30:19Z",
-      "file": "NanoVNA-H4_DipStick-DT-1.17-test4.bin",
-      "path": "/firmware/DT-1.17-test4/NanoVNA-H4_DipStick-DT-1.17-test4.bin",
+      "tag": "DT-1.17",
+      "title": "DipStick DT-1.17 (NanoVNA-H4): factory calibration kept, calibration fixes (tested on hardware)",
+      "date": "2026-12-15T09:21:39Z",
+      "file": "NanoVNA-H4_DT-1.17.bin",
+      "path": "/firmware/DT-1.17/NanoVNA-H4_DT-1.17.bin",
       "size": 145388,
       "sha256": "915d098fd522ad47b05e26f6feee6630198be795a2846ce5ecb138d3d114e541",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-1.17-test4",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.17-test4"
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-1.17",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.17"
     },
     {
       "device": "h",
