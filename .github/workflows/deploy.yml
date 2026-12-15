@@ -1,0 +1,109 @@
+# Keeps nanovna-dipstick.com in step with DipStick releases.
+#
+# - Schedule (every 6 hours): mirror the firmware from HamRadioDude/NanoVNA-DipStick.
+#   If the builds changed, commit them to main and deploy. Otherwise do nothing.
+#   Another repo's releases can't trigger a workflow here, so this polls.
+# - Push to main (site files): test, build and deploy.
+# - Manual run: sync, then deploy whether or not the builds changed.
+#
+# Secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template), CLOUDFLARE_ACCOUNT_ID.
+name: Sync and deploy
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - "wrangler.jsonc"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync firmware from releases
+        id: sync
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run sync
+          # The manifest's "generated" time changes every run; ignore it when nothing else did.
+          if ! git diff -U0 -- public/firmware/manifest.json | grep -E '^[+-] ' | grep -qv '"generated"'; then
+            git checkout -- public/firmware/manifest.json
+          fi
+          if [ -n "$(git status --porcelain -- public/firmware)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short -- public/firmware
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Firmware unchanged."
+          fi
+
+      - name: Decide whether to deploy
+        id: go
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.sync.outputs.changed }}" = "true" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test DFU client
+        if: steps.go.outputs.deploy == 'true'
+        run: npm test
+
+      - name: Build
+        if: steps.go.outputs.deploy == 'true'
+        run: npm run build
+
+      - name: Check Cloudflare secrets
+        if: steps.go.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Repository secret CLOUDFLARE_API_TOKEN is not set."; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Repository secret CLOUDFLARE_ACCOUNT_ID is not set."; exit 1; }
+
+      - name: Deploy to Cloudflare
+        if: steps.go.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+      # Commit after a successful deploy, so main never points at builds the site doesn't serve.
+      # Pushes made with GITHUB_TOKEN don't start another run.
+      - name: Commit synced firmware
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A public/firmware
+          git commit -m "Sync firmware from DipStick releases"
+          git push

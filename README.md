@@ -39,6 +39,12 @@ npm run dev      # build + wrangler dev
 npm run deploy   # sync + test + build + wrangler deploy
 ```
 
+## Continuous deployment
+`.github/workflows/deploy.yml` runs every 6 hours. It mirrors the firmware from DipStick's releases, and if the
+builds changed it deploys the site and commits the new firmware to `main`. A push to `main` that touches the site
+deploys it, and the workflow can also be run by hand from the Actions tab. It needs two repository secrets:
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (made with Cloudflare's "Edit Cloudflare Workers" template).
+
 ## Hosting
 Cloudflare Workers Static Assets with no Worker script (see `wrangler.jsonc`). Static asset requests
 are free and unlimited, and files may be up to 25 MiB each. The custom domain nanovna-dipstick.com is
