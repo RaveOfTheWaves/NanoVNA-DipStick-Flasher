@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: usb=(self), serial=(), camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 /firmware/manifest.json
   Cache-Control: public, max-age=300
 /firmware/:tag/*
@@ -12,4 +12,8 @@
 /app.js
   Cache-Control: public, max-age=3600
 /style.css
+  Cache-Control: public, max-age=3600
+/demo/*.wasm
+  Cache-Control: public, max-age=3600
+/demo/demo.js
   Cache-Control: public, max-age=3600

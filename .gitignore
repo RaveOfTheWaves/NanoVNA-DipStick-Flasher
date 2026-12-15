@@ -2,3 +2,4 @@ node_modules
 .wrangler
 public/app.js
 artifacts
+public/demo/demo.js

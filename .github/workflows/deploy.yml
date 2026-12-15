@@ -64,6 +64,12 @@ jobs:
             echo "Firmware unchanged."
           fi
 
+      # The demo page runs the stable firmware's own code (scripts/build-demo.sh, Docker + Emscripten).
+      # Rebuild it when a new stable release came in; it's committed with the firmware below.
+      - name: Rebuild the demo for new stable releases
+        if: steps.sync.outputs.changed == 'true'
+        run: scripts/build-demo.sh --if-stale
+
       - name: Decide whether to deploy
         id: go
         run: |
@@ -104,6 +110,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A public/firmware
+          git add -A public/firmware public/demo
           git commit -m "Sync firmware from DipStick releases"
           git push

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DipStick Demo: try the firmware in your browser</title>
+<meta name="description" content="Try DipStick, the handheld antenna-analyzer firmware for the NanoVNA, in your browser: the released firmware's own screens, running against a simulated antenna, calibration parts and coax.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body class="demo-page" data-model="h4">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">DT</span>DipStick<span class="brand-sub">Demo</span></a>
+    <nav>
+      <a href="/">Install</a>
+      <a href="/demo/" aria-current="page">Demo</a>
+      <a href="https://github.com/HamRadioDude/NanoVNA-DipStick" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="demo-head">
+    <p class="kicker">Live demo · the released firmware, in your browser</p>
+    <h1>Try it <em>before</em> you flash it.</h1>
+    <p class="lede">This is DipStick's own code, built from the release, running on a simulated unit. Use the jog switch or tap the screen.
+      The bench is what's plugged into PORT 1: a 20m antenna you can trim, the calibration parts, and a length of coax.</p>
+  </section>
+
+  <div class="model-pick" role="group" aria-label="Unit">
+    <button type="button" data-model-pick="h4" aria-pressed="true">NanoVNA-H4 <small></small></button>
+    <button type="button" data-model-pick="lite" aria-pressed="false">NanoVNA-H · Lite <small></small></button>
+    <button type="button" data-model-pick="fv2" aria-pressed="false">NanoVNA-F V2 <small></small></button>
+  </div>
+
+  <section class="sim" aria-label="Simulated unit">
+    <div class="sim-stage">
+      <div class="sim-unit">
+        <img id="unit-art" src="/img/nanovna-h4.webp" width="392" height="640" alt="">
+        <div class="sim-win"><canvas id="lcd" width="320" height="480" aria-label="The unit's screen. Click to tap it; the mouse wheel turns the jog."></canvas></div>
+        <span class="port-tag" aria-live="polite">PORT 1 · <em id="port-tag">ANT</em></span>
+        <div class="sim-jog" role="group" aria-label="Jog switch">
+          <button type="button" data-jog="-1" aria-label="Jog up">▲</button>
+          <button type="button" id="jog-push" aria-label="Push (hold for a long push)">●</button>
+          <button type="button" data-jog="1" aria-label="Jog down">▼</button>
+        </div>
+      </div>
+      <p id="sim-status" class="sim-status">Starting…</p>
+    </div>
+
+    <aside class="bench">
+      <div class="bench-block note">
+        <h2 id="note-title">DipStick</h2>
+        <p id="note-text"></p>
+      </div>
+
+      <div class="bench-block">
+        <h3>On PORT 1</h3>
+        <div class="seg" role="group" aria-label="What's connected to PORT 1">
+          <button type="button" data-part="antenna" aria-pressed="true">Antenna</button>
+          <button type="button" data-part="open" class="cal">Open</button>
+          <button type="button" data-part="short" class="cal">Short</button>
+          <button type="button" data-part="load" class="cal">Load</button>
+          <button type="button" data-part="coax">Coax</button>
+          <button type="button" data-part="nothing">Nothing</button>
+        </div>
+      </div>
+
+      <div class="bench-block">
+        <h3>Antenna</h3>
+        <label class="field">Resonant at <span><input id="ant-f" type="number" min="1" max="1000" step="0.001" value="14.050"> MHz</span></label>
+        <label class="field">Trim <output id="ant-trim-out"></output>
+          <input id="ant-trim" type="range" min="-5" max="5" step="0.1" value="0">
+          <span class="ends"><span>← longer</span><span>shorter →</span></span></label>
+        <label class="field">Feed-point resistance <output id="ant-r-out"></output>
+          <input id="ant-r" type="range" min="20" max="150" step="1" value="60"></label>
+      </div>
+
+      <div class="bench-block">
+        <h3>Coax</h3>
+        <label class="field">Length <output id="coax-len-out"></output>
+          <input id="coax-len" type="range" min="1" max="50" step="0.5" value="10"></label>
+        <label class="field">Far end
+          <select id="coax-end"><option value="open">Open</option><option value="short">Shorted</option></select></label>
+      </div>
+
+      <div class="bench-block">
+        <h3>Try this</h3>
+        <ol id="tasks" class="tasks"></ol>
+      </div>
+
+      <div class="bench-block keys-help">
+        <h3>Controls</h3>
+        <p><kbd>↑</kbd> <kbd>↓</kbd> or the mouse wheel: jog · <kbd>Enter</kbd>: push · hold <kbd>Enter</kbd>: long push · click: tap the screen</p>
+        <button type="button" id="reset">Restart the unit</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="demo-foot">
+    <p>Built from the firmware's own source at <a id="src-h4" href="https://github.com/HamRadioDude/NanoVNA-DipStick">the H4 release</a> and
+      <a id="src-lite" href="https://github.com/HamRadioDude/NanoVNA-DipStick">the Lite release</a>
+      (and the F V2 port's newest build, <a id="src-fv2" href="https://github.com/HamRadioDude/NanoVNA-DipStick">experimental</a>): DipStick's PC simulator, which runs the real
+      screens and analysis against a simulated antenna, calibration parts and coax, compiled to WebAssembly. Readings come from the simulation, not a real antenna.
+      Licensed GPL-3.0.</p>
+    <p><a class="button primary" href="/#devices">Install it on your unit →</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>DipStick firmware by <a href="https://github.com/HamRadioDude">Ham Radio Dude</a> and contributors, licensed GPL-3.0.
+      Source: <a href="https://github.com/HamRadioDude/NanoVNA-DipStick">HamRadioDude/NanoVNA-DipStick</a>.
+      Built on NanoVNA-D (DiSlord) and NanoVNA (edy555).</p>
+  </div>
+</footer>
+<script src="/demo/demo.js"></script>
+</body>
+</html>

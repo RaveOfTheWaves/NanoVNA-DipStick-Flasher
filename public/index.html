@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DipStick Firmware Installer for NanoVNA</title>
 <meta name="description" content="Install DipStick, the handheld antenna-analyzer firmware by Ham Radio Dude, on a NanoVNA-H4, NanoVNA-H or NanoVNA-F V2 from your browser.">
-<meta name="theme-color" content="#081016">
+<meta name="theme-color" content="#000000">
 <link rel="preload" href="/img/bg.webp" as="image" type="image/webp">
 <link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>DipStick<span class="brand-sub">Installer</span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">DT</span>DipStick<span class="brand-sub">Installer</span></a>
     <nav>
+      <a href="/demo/">Demo</a>
       <a href="#about">About</a>
       <a href="#testers">Testers</a>
       <a href="https://github.com/HamRadioDude/NanoVNA-DipStick" rel="noopener">Contact</a>
@@ -31,33 +32,78 @@
       <p class="lede">DipStick turns a NanoVNA into an easy handheld antenna analyzer: hold it with the ports on top, pick a band, read the SWR.
         Pick your unit, choose a build, and install it from this page.</p>
     </div>
-    <figure class="scope" aria-hidden="true">
-      <div class="scope-head"><span>S11 · SWR</span><span class="live">● Sweep</span></div>
-      <svg viewBox="0 0 600 280" preserveAspectRatio="none">
+    <a class="unit-link" href="/demo/"><figure class="unit">
+      <!-- The H4 drawing used on the install cards, with DipStick's Antenna Check screen in its screen window -->
+      <div class="sim-unit unit-art">
+        <img id="unit-art" src="/img/nanovna-h4.webp" width="392" height="640" alt="">
+        <div class="sim-win">
+      <svg class="unit-lcd" viewBox="0 0 320 480" role="img" aria-label="A NanoVNA-H4 in portrait, ports on top, showing DipStick's Antenna Check screen: SWR 1.34 at 14.175 MHz, rated good, with a hint to shorten the antenna 0.9 percent.">
         <defs>
-          <pattern id="grat" width="60" height="35" patternUnits="userSpaceOnUse">
-            <path d="M60 0H0V35" fill="none" class="grat-line"/>
-          </pattern>
-          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" class="fill-top"/>
-            <stop offset="1" class="fill-bot"/>
-          </linearGradient>
+          <clipPath id="chart-clip"><rect x="12" y="336" width="296" height="92"/></clipPath>
         </defs>
-        <rect width="600" height="280" fill="url(#grat)"/>
-        <line x1="0" y1="210" x2="600" y2="210" class="ref-line"/>
-        <path class="trace-fill" d="M0 34 C120 38 200 46 246 120 S288 246 304 246 S338 170 372 104 S480 40 600 36 V280 H0 Z" fill="url(#fill)"/>
-        <path class="trace" pathLength="1" d="M0 34 C120 38 200 46 246 120 S288 246 304 246 S338 170 372 104 S480 40 600 36"/>
-        <g class="marker">
-          <line x1="304" y1="0" x2="304" y2="280"/>
-          <circle cx="304" cy="246" r="6"/>
+        <g class="lcd">
+          <rect width="320" height="480" class="lcd-bg"/>
+          <!-- status bar -->
+          <rect width="26" height="20" class="y-fill"/>
+          <text x="13" y="15" class="t-key" text-anchor="middle">DT</text>
+          <text x="33" y="15" class="t-bar">ANTENNA CHECK</text>
+          <line x1="228" y1="0" x2="228" y2="20" class="sep"/><line x1="262" y1="0" x2="262" y2="20" class="sep"/>
+          <text x="245" y="15" class="t-barw" text-anchor="middle">20m</text>
+          <text x="314" y="15" class="t-barw" text-anchor="end">CAL OK</text>
+          <line x1="0" y1="20.5" x2="320" y2="20.5" class="y-line"/>
+          <!-- result panel -->
+          <rect y="22" width="320" height="98" class="panel"/>
+          <rect y="22" width="6" height="98" class="y-fill"/>
+          <text x="17" y="40" class="t-cap">SWR AT TARGET</text>
+          <text x="13" y="98" class="t-big">1.34</text>
+          <text x="306" y="66" class="t-good" text-anchor="end">GOOD</text>
+          <text x="306" y="86" class="t-cap" text-anchor="end">under 1.5 : 1</text>
+          <g class="y-fill"><rect x="213" y="97" width="12" height="12"/><rect x="231" y="97" width="12" height="12"/><rect x="249" y="97" width="12" height="12"/><rect x="267" y="97" width="12" height="12"/></g>
+          <rect x="285" y="97" width="12" height="12" class="dim-fill"/>
+          <!-- readings -->
+          <g class="rows">
+            <text x="17" y="141" class="t-row">BEST SWR</text><text x="306" y="141" class="t-val" text-anchor="end">1.20 at 14.050 MHz</text>
+            <text x="17" y="170" class="t-row">Z AT TARGET</text><text x="306" y="170" class="t-val" text-anchor="end">60.0 + j12.8 Ω</text>
+            <text x="17" y="199" class="t-row">2:1 WIDTH</text><text x="306" y="199" class="t-val" text-anchor="end">&gt;595 kHz</text>
+            <text x="17" y="228" class="t-row">TARGET (TAP TO TYPE)</text>
+            <rect x="214" y="211" width="96" height="24" class="y-box"/><text x="302" y="228" class="t-valy" text-anchor="end">14.175 MHz</text>
+            <text x="34" y="257" class="t-row">MODE (TAP OR PUSH)</text><text x="306" y="257" class="t-valy" text-anchor="end">BAND</text>
+            <path d="M0 149.5H320M0 178.5H320M0 207.5H320M0 238.5H320M0 266.5H320" class="sep"/>
+          </g>
+          <!-- hint -->
+          <path d="M15 284l7 10 7-10z" class="y-fill"/>
+          <text x="38" y="295" class="t-hint">SHORTEN 0.9%</text>
+          <text x="306" y="287" class="t-small" text-anchor="end">dip is 125 kHz</text>
+          <text x="306" y="300" class="t-small" text-anchor="end">below target</text>
+          <line x1="0" y1="316.5" x2="320" y2="316.5" class="sep"/>
+          <!-- sweep -->
+          <rect x="12" y="336" width="296" height="92" class="chart"/>
+          <g clip-path="url(#chart-clip)">
+            <rect x="88" y="336" width="146" height="92" class="band"/>
+            <line x1="88" y1="336" x2="88" y2="428" class="y-line"/><line x1="234" y1="336" x2="234" y2="428" class="y-line"/>
+            <line x1="160" y1="336" x2="160" y2="428" class="target"/>
+            <line x1="12" y1="398" x2="308" y2="398" class="twoone"/>
+            <path class="trace" pathLength="1" d="M12 407C58 418 84 421 106 421C150 421 196 413 236 401C268 391 290 386 308 383"/>
+            <line x1="106" y1="336" x2="106" y2="428" class="mk"/>
+          </g>
+          <text x="91" y="349" class="t-tiny y">20m</text>
+          <text x="15" y="395" class="t-tiny g">2:1</text>
+          <text x="12" y="442" class="t-tiny">13.825</text><text x="160" y="442" class="t-tiny" text-anchor="middle">MHz</text><text x="308" y="442" class="t-tiny" text-anchor="end">14.525</text>
+          <!-- soft keys -->
+          <g class="keys">
+            <rect x="2" y="449" width="60" height="29"/><rect x="66" y="449" width="60" height="29"/><rect x="130" y="449" width="60" height="29"/>
+            <rect x="194" y="449" width="60" height="29" class="y-fill"/><rect x="258" y="449" width="60" height="29"/>
+          </g>
+          <path d="M25 459l7 9 7-9zM153 468l7-9 7 9z" class="y-fill"/>
+          <text x="96" y="469" class="t-keyw" text-anchor="middle">BAND</text>
+          <text x="224" y="469" class="t-key" text-anchor="middle">SAVE</text>
+          <text x="288" y="469" class="t-keyw" text-anchor="middle">MENU</text>
         </g>
       </svg>
-      <div class="readout">
-        <span class="swr">1.04<small>:1</small></span>
-        <span class="freq">14.175 MHz</span><span class="freq">2:1 BW 410 kHz</span>
+        </div>
       </div>
-      <div class="scope-axis"><span>14.000</span><span>14.175</span><span>14.350 MHz</span></div>
-    </figure>
+      <figcaption><span>Antenna Check</span> on an H4, held the DipStick way: portrait, ports on top.<br><span class="try">Try the live demo →</span></figcaption>
+    </figure></a>
     <p id="nousb" class="banner warn" hidden>This browser can't flash over USB (WebUSB). Use <strong>Chrome</strong>, <strong>Edge</strong> or <strong>Opera</strong> on a computer to install on an H4 or H.
       Firefox, Safari and phones can still download the files, and the NanoVNA-F V2 install works from any browser.</p>
   </section>
