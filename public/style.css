@@ -320,3 +320,12 @@ kbd { font: 600 .68rem/1 var(--mono); color: var(--text); background: #1c1c1c; b
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* first-visit beta notice (src/beta.js) */
+dialog.beta { width: min(500px, calc(100vw - 2rem)); border-top-color: var(--yellow); animation: beta-in .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes beta-in { from { transform: translateY(14px); } }
+.beta .beta-tag { display: inline-block; margin: 0 0 .8rem; padding: .3rem .55rem; font: 600 .66rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #000; background: var(--yellow); }
+.beta h2 { font: 900 2rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--yellow); margin-bottom: .9rem; }
+.beta p { color: var(--soft); margin: 0 0 .8rem; }
+.beta form { margin: 1.25rem 0 0; }
+.beta form button { width: 100%; }
