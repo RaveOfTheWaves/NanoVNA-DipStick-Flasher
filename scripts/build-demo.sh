@@ -2,7 +2,8 @@
 # Builds the demo page's simulated units from the firmware's own source, at the stable release
 # tags in public/firmware/manifest.json, as WebAssembly:
 #   public/demo/dt-h4.wasm    DipStick (DT) for the NanoVNA-H4, from tools/sim/dt_sim.c
-#   public/demo/dt-lite.wasm  DipStick Lite for the NanoVNA-H, from tools/sim/dtl_sim.c
+#   public/demo/dt-lite.wasm  DipStick Lite for the NanoVNA-H, from tools/sim/dtl_sim.c: the Smith chart build
+#                             (DT_LITE_SMITH, as `make SMITH=1`), not the SD card one, so the demo shows the Smith chart
 #   public/demo/dt-fv2.wasm   DipStick for the NanoVNA-F V2 (Rev.D), from tools/sim/dt_sim.c built for the F V2.
 #                             It has no stable release yet, so this one uses its newest experimental build.
 #   public/demo/versions.json the tags they were built from (the page shows them and links the source)
@@ -51,11 +52,11 @@ views() {   # source file, enum prefix -> JSON array of the screen names, in the
 }
 
 H4_TAG=$(stable_tag h4)
-LITE_TAG=$(stable_tag h-std)
+LITE_TAG=$(stable_tag h-smith)
 FV2_TAG=$(stable_tag fv2-revd)
 echo "H4: $H4_TAG  Lite: $LITE_TAG  F V2: $FV2_TAG"
 if [ "${1:-}" = "--if-stale" ] && [ -f public/demo/versions.json ] &&
-   node -e 'const v = require(process.argv[1]); process.exit(v.h4?.tag === process.argv[2] && v.lite?.tag === process.argv[3] && v.fv2?.tag === process.argv[4] ? 0 : 1)' \
+   node -e 'const v = require(process.argv[1]); process.exit(v.h4?.tag === process.argv[2] && v.lite?.tag === process.argv[3] && v.lite?.build === "smith" && v.fv2?.tag === process.argv[4] ? 0 : 1)' \
      "$ROOT/public/demo/versions.json" "$H4_TAG" "$LITE_TAG" "$FV2_TAG"; then
   echo "Demo already built from these tags."; exit 0
 fi
@@ -70,7 +71,7 @@ mkdir -p "$WORK/out" "$WORK/.emcache"
 docker run --rm -u "$(id -u):$(id -g)" -e EM_CACHE=/w/.emcache -v "$WORK:/w" "$EMSDK_IMAGE" bash -c "
   set -e
   cd /w/$H4_TAG/tools/sim && emcc $FLAGS -I../.. -I../../vna_modules demo_h4.c ../../vna_modules/dt_screens.c ../../vna_modules/dt_gfx.c ../../vna_modules/dt_fonts.c -o /w/out/dt-h4.wasm
-  cd /w/$LITE_TAG/tools/sim && emcc $FLAGS demo_lite.c -o /w/out/dt-lite.wasm
+  cd /w/$LITE_TAG/tools/sim && emcc $FLAGS -DDT_LITE_SMITH demo_lite.c -o /w/out/dt-lite.wasm
   cd /w/$FV2_TAG/tools/sim && emcc $FLAGS -DDT_V2 -DDT_FV2 -DDT_SCALE2=3 -I../.. -I../../vna_modules demo_fv2.c ../../vna_modules/dt_screens.c ../../vna_modules/dt_gfx.c ../../NANOVNA_F_V2/dt_fonts_x15.c -o /w/out/dt-fv2.wasm
 "
 
@@ -79,7 +80,7 @@ install -m 644 "$WORK/out/dt-h4.wasm" "$WORK/out/dt-lite.wasm" "$WORK/out/dt-fv2
 cat > "$ROOT/public/demo/versions.json" <<EOF
 {
   "h4": { "tag": "$H4_TAG", "sourceUrl": "$REPO/tree/$H4_TAG", "views": $(views "$WORK/$H4_TAG/vna_modules/dt_ui.c" V_) },
-  "lite": { "tag": "$LITE_TAG", "sourceUrl": "$REPO/tree/$LITE_TAG", "views": $(views "$WORK/$LITE_TAG/vna_modules/dtl_ui.c" LV_) },
+  "lite": { "tag": "$LITE_TAG", "build": "smith", "sourceUrl": "$REPO/tree/$LITE_TAG", "views": $(views "$WORK/$LITE_TAG/vna_modules/dtl_ui.c" LV_) },
   "fv2": { "tag": "$FV2_TAG", "sourceUrl": "$REPO/tree/$FV2_TAG", "views": $(views "$WORK/$FV2_TAG/vna_modules/dt_ui.c" V_) }
 }
 EOF

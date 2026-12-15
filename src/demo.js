@@ -8,7 +8,7 @@ import { betaNotice } from "./beta.js";
 const MODELS = {
   h4: { wasm: "/demo/dt-h4.wasm", name: "NanoVNA-H4", fw: "DipStick", size: "4″ · 320 × 480",
     art: "/img/nanovna-h4.webp", w: 392, h: 640, win: [49, 140, 281, 373], jog: .8, port: [.77, .005] },
-  lite: { wasm: "/demo/dt-lite.wasm", name: "NanoVNA-H", fw: "DipStick Lite", size: "2.8″ · 240 × 320",
+  lite: { wasm: "/demo/dt-lite.wasm", name: "NanoVNA-H", fw: "DipStick Lite (Smith chart build)", size: "2.8″ · 240 × 320",
     art: "/img/nanovna-h.webp", w: 391, h: 640, win: [51, 150, 273, 361], jog: .8, port: [.77, .005] },
   fv2: { wasm: "/demo/dt-fv2.wasm", name: "NanoVNA-F V2", fw: "DipStick for the F V2", size: "4.3″ · 480 × 798",
     art: "/img/nanovna-fv2.webp", w: 443, h: 640, win: [54, 103, 280, 376], jog: .8, port: null },
@@ -67,7 +67,7 @@ async function load(model) {
     (m.port ? `--px:${m.port[0] * 100}%;--py:${m.port[1] * 100}%` : "");
   unit.classList.toggle("port-unmarked", !m.port);
   $("#sim-status").textContent = "Starting…";
-  const bytes = await (await fetch(`${m.wasm}?v=${encodeURIComponent(v.tag || "")}`)).arrayBuffer();
+  const bytes = await (await fetch(`${m.wasm}?v=${encodeURIComponent([v.tag, v.build].filter(Boolean).join("-"))}`)).arrayBuffer();
   const { instance } = await WebAssembly.instantiate(bytes, {});
   const ex = instance.exports;
   ex._initialize();
