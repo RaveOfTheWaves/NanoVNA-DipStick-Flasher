@@ -1,0 +1,19 @@
+{
+  "name": "nanovna-dipstick-flasher",
+  "version": "1.0.0",
+  "description": "Browser installer for DipStick NanoVNA firmware (WebUSB DFU)",
+  "scripts": {
+    "sync": "node scripts/sync-releases.mjs",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --outfile=public/app.js",
+    "test": "node scripts/test-dfu.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run sync && npm test && npm run build && wrangler deploy"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}

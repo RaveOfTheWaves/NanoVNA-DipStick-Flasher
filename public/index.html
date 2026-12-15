@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DipStick Firmware Installer for NanoVNA</title>
+<meta name="description" content="Install DipStick, the handheld antenna-analyzer firmware by Ham Radio Dude, on a NanoVNA-H4, NanoVNA-H or NanoVNA-F V2 from your browser.">
+<meta name="theme-color" content="#081016">
+<link rel="preload" href="/img/bg.webp" as="image" type="image/webp">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>DipStick<span class="brand-sub">Installer</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#testers">Testers</a>
+      <a href="https://github.com/HamRadioDude/NanoVNA-DipStick" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Firmware installer · NanoVNA H4 / H / F V2</p>
+      <h1>Find the <em>dip.</em><br>Flash it from the browser.</h1>
+      <p class="lede">DipStick turns a NanoVNA into an easy handheld antenna analyzer: hold it with the ports on top, pick a band, read the SWR.
+        Pick your unit, choose a build, and install it from this page.</p>
+    </div>
+    <figure class="scope" aria-hidden="true">
+      <div class="scope-head"><span>S11 · SWR</span><span class="live">● Sweep</span></div>
+      <svg viewBox="0 0 600 280" preserveAspectRatio="none">
+        <defs>
+          <pattern id="grat" width="60" height="35" patternUnits="userSpaceOnUse">
+            <path d="M60 0H0V35" fill="none" class="grat-line"/>
+          </pattern>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="fill-top"/>
+            <stop offset="1" class="fill-bot"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="280" fill="url(#grat)"/>
+        <line x1="0" y1="210" x2="600" y2="210" class="ref-line"/>
+        <path class="trace-fill" d="M0 34 C120 38 200 46 246 120 S288 246 304 246 S338 170 372 104 S480 40 600 36 V280 H0 Z" fill="url(#fill)"/>
+        <path class="trace" pathLength="1" d="M0 34 C120 38 200 46 246 120 S288 246 304 246 S338 170 372 104 S480 40 600 36"/>
+        <g class="marker">
+          <line x1="304" y1="0" x2="304" y2="280"/>
+          <circle cx="304" cy="246" r="6"/>
+        </g>
+      </svg>
+      <div class="readout">
+        <span class="swr">1.04<small>:1</small></span>
+        <span class="freq">14.175 MHz</span><span class="freq">2:1 BW 410 kHz</span>
+      </div>
+      <div class="scope-axis"><span>14.000</span><span>14.175</span><span>14.350 MHz</span></div>
+    </figure>
+    <p id="nousb" class="banner warn" hidden>This browser can't flash over USB (WebUSB). Use <strong>Chrome</strong>, <strong>Edge</strong> or <strong>Opera</strong> on a computer to install on an H4 or H.
+      Firefox, Safari and phones can still download the files, and the NanoVNA-F V2 install works from any browser.</p>
+  </section>
+
+  <h2 class="section-label" id="devices-label"><span>01</span> Choose your unit</h2>
+  <section class="devices" id="devices" aria-labelledby="devices-label">
+    <article class="device featured" data-device="h4">
+      <span class="ch" aria-hidden="true">CH·01</span>
+      <span class="badge">Main build</span>
+      <img src="/img/nanovna-h4.webp" width="392" height="640" alt="Outline drawing of the NanoVNA-H4">
+      <h2>NanoVNA-H4</h2>
+      <p class="spec">4&Prime; screen · STM32F303</p>
+      <p class="summary">The full DipStick firmware (DT): every tool, 201-point sweeps, SD card backup.</p>
+      <label class="build">Build <select aria-label="NanoVNA-H4 build"></select></label>
+      <button class="primary install" type="button">Install on H4</button>
+    </article>
+
+    <article class="device" data-device="h">
+      <span class="ch" aria-hidden="true">CH·02</span>
+      <img src="/img/nanovna-h.webp" width="391" height="640" alt="Outline drawing of the NanoVNA-H">
+      <h2>NanoVNA-H</h2>
+      <p class="spec">2.8&Prime; screen · STM32F072</p>
+      <p class="summary">DipStick Lite: the antenna tools and calibration wizard for the smaller H.</p>
+      <label class="build">Build <select aria-label="NanoVNA-H build"></select></label>
+      <button class="primary install" type="button">Install on H</button>
+    </article>
+
+    <article class="device" data-device="fv2">
+      <span class="ch" aria-hidden="true">CH·03</span>
+      <img src="/img/nanovna-fv2.webp" width="443" height="640" alt="Outline drawing of the NanoVNA-F V2">
+      <h2>NanoVNA-F V2</h2>
+      <p class="spec">4.3&Prime; screen · up to 3 GHz · SYSJOINT</p>
+      <p class="summary">Experimental port for the F V2 (Rev.C and Rev.D), with a build for the F V3.</p>
+      <label class="build">Build <select aria-label="NanoVNA-F V2 build"></select></label>
+      <button class="primary install" type="button">Install on F V2</button>
+    </article>
+  </section>
+  <p id="manifest-error" class="banner err" hidden>Couldn't load the firmware list. Get the files from the <a href="https://github.com/HamRadioDude/NanoVNA-DipStick/releases">releases page</a>.</p>
+
+  <h2 class="section-label"><span>02</span> What you're installing</h2>
+  <section class="info" id="about">
+    <div>
+      <h2>About DipStick</h2>
+      <p><strong>Dude Tested DipStick</strong> is open firmware by <a href="https://github.com/HamRadioDude">Ham Radio Dude</a>, built on
+        <a href="https://github.com/DiSlord/NanoVNA-D">NanoVNA-D</a> by DiSlord, which is based on the original
+        <a href="https://github.com/ttrftech/NanoVNA">NanoVNA</a> by edy555. Every screen is laid out for antenna work in portrait, with large, easy-to-read text.</p>
+      <ul class="features">
+        <li><strong>Antenna Check</strong>: big SWR at your target frequency, a rating, 2:1 bandwidth and a lengthen / shorten hint.</li>
+        <li><strong>Calibration wizard</strong>: an arrow points at the port; OPEN, SHORT, LOAD, saved per range.</li>
+        <li><strong>Band presets</strong> from 160 m to 23 cm, plus LoRa, Airband, Marine, GMRS/FRS and CB.</li>
+        <li><strong>Tune Mode</strong>: one frequency, live, for adjusting a tuner or matching network.</li>
+        <li><strong>Cable Check &amp; Coax Test</strong>: coax length, loss, faults and impedance.</li>
+        <li><strong>Charts</strong>: SWR, Smith and R + jX with a marker, and a multi-band scan.</li>
+      </ul>
+      <p class="links">
+        <a href="https://github.com/HamRadioDude/NanoVNA-DipStick#readme">README</a>
+        <a href="https://github.com/HamRadioDude/NanoVNA-DipStick/blob/main/FAQ.md">FAQ</a>
+        <a href="https://github.com/HamRadioDude/NanoVNA-DipStick/blob/main/CHANGELOG-DT.md">Changelog</a>
+        <a href="https://github.com/HamRadioDude/NanoVNA-DipStick/releases">All releases</a>
+        <a href="https://github.com/HamRadioDude/NanoVNA-DipStick/issues">Report a bug</a>
+      </p>
+    </div>
+    <div>
+      <h2>How this installer works</h2>
+      <ul class="plain">
+        <li><strong>H4 and H</strong> are flashed straight from the browser over USB (DFU, the same way dfu-util does it).
+          First it saves a <strong>backup</strong> of the unit, which holds your calibrations, to your computer.
+          Then it erases only the space the new firmware needs, writes it and reads it back to check.</li>
+        <li><strong>F V2</strong> updates by copying a file named <code>update.bin</code> to the drive the unit shows. This page hands you the file with the right name and walks you through it.</li>
+        <li>Files are exact copies of the GitHub releases. Each one shows its SHA-256 and is checked before flashing. Nothing is uploaded anywhere.</li>
+        <li>Flashing can't damage an H4 or H: update mode is built into the chip, so you can always flash again. Like any third-party firmware, you install it at your own risk.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="testers" id="testers">
+    <h2>Testers wanted</h2>
+    <p>Builds marked <span class="tag test">Test</span> or <span class="tag exp">Experimental</span> need people with the hardware to try them.
+      A short "all pass" report with the file name and your hardware version helps as much as a bug report.</p>
+    <a class="button" href="https://github.com/HamRadioDude/NanoVNA-DipStick/blob/main/CONTRIBUTING.md">How to test and report</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>DipStick firmware by <a href="https://github.com/HamRadioDude">Ham Radio Dude</a> and contributors, licensed GPL-3.0.
+      Source: <a href="https://github.com/HamRadioDude/NanoVNA-DipStick">HamRadioDude/NanoVNA-DipStick</a>.
+      Built on NanoVNA-D (DiSlord) and NanoVNA (edy555).</p>
+    <p>Questions, bugs, ideas: <a href="https://github.com/HamRadioDude/NanoVNA-DipStick">contact on GitHub</a>.</p>
+  </div>
+</footer>
+
+<dialog id="flow" aria-labelledby="flow-title">
+  <form method="dialog" class="close-row"><button class="ghost" aria-label="Close">✕</button></form>
+  <h2 id="flow-title"></h2>
+  <div id="flow-meta" class="meta"></div>
+  <div id="flow-body"></div>
+</dialog>
+
+<template id="tpl-dfu">
+  <div class="notes"></div>
+  <ol class="steps">
+    <li data-step="mode">
+      <h3>Put the unit in update mode</h3>
+      <p class="mode-text"></p>
+      <p class="muted">The screen stays dark in update mode. Use a USB <em>data</em> cable, charge the unit first, and don't unplug it while flashing.</p>
+    </li>
+    <li data-step="connect">
+      <h3>Connect</h3>
+      <p>Pick <strong>STM32 BOOTLOADER</strong> (or "DFU in FS Mode") from the list your browser shows.</p>
+      <button type="button" class="primary" data-act="connect">Connect</button>
+      <span class="state" data-out="conn">Not connected</span>
+      <div class="mismatch banner warn" hidden>
+        <p class="mismatch-text"></p>
+        <label class="check"><input type="checkbox" data-act="override"> I'm sure this is the right unit</label>
+      </div>
+      <details class="help">
+        <summary>Unit not in the list?</summary>
+        <ul>
+          <li>Check that the screen is dark (update mode) and that the cable carries data.</li>
+          <li><strong>Windows:</strong> the browser needs the WinUSB driver. Run <a href="https://zadig.akeo.ie/">Zadig</a>, pick "STM32 BOOTLOADER", choose WinUSB, then Install Driver. Or use the Windows kit on the release page.</li>
+          <li><strong>Linux:</strong> allow access with a udev rule, then reconnect:
+            <pre>echo 'SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/50-stm32-dfu.rules
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre></li>
+          <li><strong>Mac:</strong> no driver needed.</li>
+        </ul>
+      </details>
+    </li>
+    <li data-step="backup">
+      <h3>Back up</h3>
+      <p>This saves everything on the unit (firmware, settings and calibrations) to a file. Keep it. Flash it back here, under "Flash a file from this computer", to return to exactly where you were.</p>
+      <button type="button" class="primary" data-act="backup" disabled>Save backup</button>
+      <span class="state" data-out="backup"></span>
+      <label class="check"><input type="checkbox" data-act="skip"> I already have a backup of this unit</label>
+    </li>
+    <li data-step="flash">
+      <h3>Install</h3>
+      <p class="flash-text"></p>
+      <details class="custom">
+        <summary>Flash a file from this computer instead (for example a backup)</summary>
+        <input type="file" accept=".bin" data-act="file">
+        <p class="muted">A backup restores the unit exactly, including calibrations. Only use files made for this model.</p>
+      </details>
+      <button type="button" class="primary" data-act="flash" disabled>Install</button>
+      <progress max="1" value="0"></progress>
+      <span class="state" data-out="flash"></span>
+    </li>
+    <li data-step="done">
+      <h3>Done</h3>
+      <p class="done-text"></p>
+    </li>
+  </ol>
+  <details class="log"><summary>Log</summary><pre data-out="log"></pre></details>
+  <details class="fallback">
+    <summary>Prefer the command line? (dfu-util)</summary>
+    <p><a class="dl" download>Download the .bin</a>, then:</p>
+    <pre class="cmds"></pre>
+  </details>
+</template>
+
+<template id="tpl-drive">
+  <div class="notes"></div>
+  <ol class="steps static">
+    <li>
+      <h3>Check your board first</h3>
+      <p class="rev-text"></p>
+    </li>
+    <li>
+      <h3>Download it as <code>update.bin</code></h3>
+      <p><a class="button primary dl" download="update.bin">Download update.bin</a></p>
+      <p class="muted">The file is saved already named <code>update.bin</code>. If your browser adds a number (<code>update (1).bin</code>), rename it.
+        On Windows, turn on View → File name extensions so you don't end up with <code>update.bin.bin</code>.</p>
+    </li>
+    <li>
+      <h3>Open the update drive</h3>
+      <p>Switch the unit <strong>off</strong>. Plug it into the computer, <strong>hold the middle key</strong> (the square one) and switch it on. A small drive appears.</p>
+    </li>
+    <li>
+      <h3>Copy and restart</h3>
+      <p>Copy <code>update.bin</code> onto the drive (replace the file if asked). Wait a few seconds after it finishes, eject the drive, then switch the unit off and on. DipStick starts.</p>
+    </li>
+  </ol>
+  <p class="muted">To go back, do the same with SYSJOINT's stock firmware renamed to <code>update.bin</code>. Details: <a href="https://github.com/HamRadioDude/NanoVNA-DipStick/blob/main/NANOVNA_F_V2/README.md">F V2 port README</a>.</p>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>

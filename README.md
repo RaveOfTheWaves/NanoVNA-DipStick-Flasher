@@ -1,0 +1,50 @@
+# NanoVNA DipStick Flasher
+
+A static site (nanovna-dipstick.com) that installs [DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick)
+firmware by Ham Radio Dude on a NanoVNA, from the browser.
+
+| Device | Chip | How the site installs it |
+|---|---|---|
+| NanoVNA-H4 (primary) | STM32F303 | WebUSB DFU (DfuSe): backup 256 KB → erase only the pages the image covers → write → verify → leave |
+| NanoVNA-H (DipStick Lite) | STM32F072 | Same, 128 KB backup; Standard (SD) or Smith file |
+| NanoVNA-F V2 / F V3 | — | No USB flashing protocol: the file downloads as `update.bin`, then guided copy to the unit's update drive |
+
+WebUSB works in **Chrome, Edge and Opera on desktop** only (not Firefox, Zen or Safari). Other browsers get a
+banner, a plain download and the equivalent `dfu-util` commands. Windows needs the WinUSB driver (Zadig);
+Linux needs a udev rule for `0483:df11`. Both are explained in the install dialog.
+
+## Layout
+- `src/dfu.js`: a dependency-free DfuSe client (set-address 0x21, page erase 0x41, DNLOAD/UPLOAD
+  blocks ≥ 2, `:leave`). Partial-page erase keeps the calibration stored at the top of flash, as dfu-util does.
+- `src/main.js`: the UI. Device cards, build dropdowns from the manifest, and the install dialog.
+  Deep links are `/#install-h4`, `/#install-h` and `/#install-fv2`.
+- `public/`: `index.html`, `style.css`, `img/` (WebP device art and the dark-topo background), `fonts/`
+  (self-hosted Big Shoulders Display, Atkinson Hyperlegible Next and Martian Mono, all OFL-1.1; the CSP allows only same-origin fonts),
+  `_headers` (CSP, `Permissions-Policy: usb=(self)`, caching) and `firmware/` (generated).
+- `scripts/sync-releases.mjs`: mirrors firmware from GitHub releases into `public/firmware/<tag>/`.
+  It checks every file against the release asset's SHA-256 and writes `manifest.json`. For each variant
+  it keeps the newest stable build plus any newer pre-release ("test"). A variant with no stable
+  release keeps its newest build as "experimental". Zip kits and probe/check/LCD-test tools are skipped.
+  Classification is by file-name regex in `RULES`, so a new naming scheme upstream means editing `RULES`.
+- `scripts/test-dfu.mjs`: runs `dfu.js` against a simulated STM32 DfuSe bootloader. It checks the
+  backup, erasing only the pages needed, that the calibration area is untouched, verify, and leave.
+  Run `node scripts/test-dfu.mjs path/to/firmware.bin` to test a real image.
+- `web-assets/`: source art (not deployed).
+
+## Commands
+```
+npm run sync     # refresh public/firmware from GitHub (set GITHUB_TOKEN to avoid rate limits)
+npm test         # DfuSe simulation test
+npm run dev      # build + wrangler dev
+npm run deploy   # sync + test + build + wrangler deploy
+```
+
+## Hosting
+Cloudflare Workers Static Assets with no Worker script (see `wrangler.jsonc`). Static asset requests
+are free and unlimited, and files may be up to 25 MiB each. The custom domain nanovna-dipstick.com is
+attached through `routes` with `custom_domain: true`.
+
+## Status
+The DFU code is tested only against the simulator. **A real flash on an H4/H has not been done yet**:
+test on hardware before announcing the site. If the H4 bootloader reports a different flash size than
+expected (256 KB on H4, 128 KB on H), the page warns and needs an explicit override.
