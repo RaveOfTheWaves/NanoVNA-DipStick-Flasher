@@ -197,7 +197,7 @@
 </footer>
 
 <dialog id="flow" aria-labelledby="flow-title">
-  <form method="dialog" class="close-row"><button class="ghost" aria-label="Close">✕</button></form>
+  <div class="close-row"><button type="button" class="ghost close-x" data-close aria-label="Close" title="Close">✕</button></div>
   <h2 id="flow-title"></h2>
   <div id="flow-meta" class="meta"></div>
   <div id="flow-body"></div>
@@ -254,6 +254,7 @@ sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre></li>
     <li data-step="done">
       <h3>Done</h3>
       <p class="done-text"></p>
+      <button type="button" class="primary" data-close data-out="close" hidden>Close</button>
     </li>
   </ol>
   <details class="log"><summary>Log</summary><pre data-out="log"></pre></details>
