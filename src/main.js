@@ -119,6 +119,7 @@ function openFlow(dev) {
   const body = $("#flow-body");
   body.replaceChildren($(d.method === "dfu" ? "#tpl-dfu" : "#tpl-drive").content.cloneNode(true));
   $(".notes", body).innerHTML = notesHtml(dev, entry);
+  $(".close-x", dlg).disabled = false;
   if (d.method === "dfu") setupDfu(dev, entry, body); else setupDrive(dev, entry, body);
   dlg.showModal();
 }
@@ -128,6 +129,18 @@ dlg.addEventListener("close", async () => {
   session = null;
 });
 dlg.addEventListener("cancel", (ev) => { if (session?.busy) ev.preventDefault(); });
+
+// Every way out (✕, the Close button after install, a click on the backdrop) is
+// refused while a backup or flash is running.
+function closeFlow() { if (!session?.busy) dlg.close(); }
+dlg.addEventListener("click", (ev) => {
+  if (ev.target.closest("[data-close]")) return closeFlow();
+  if (ev.target !== dlg) return;
+  // A click on the dialog element itself is either its padding or the backdrop.
+  const r = dlg.getBoundingClientRect();
+  const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+  if (!inside) closeFlow();
+});
 
 // ---- F V2: download as update.bin --------------------------------------------
 function setupDrive(dev, entry, body) {
@@ -173,6 +186,7 @@ function setupDfu(dev, entry, body) {
     btn("backup").disabled = !ready;
     btn("flash").disabled = !(ready && (s.backedUp || btn("skip").checked) && (!s.mismatch || btn("override").checked));
     btn("connect").disabled = s.busy || !hasUsb;
+    $(".close-x", dlg).disabled = s.busy;
   };
   const busy = async (fn) => {
     s.busy = true; refresh();
@@ -261,6 +275,7 @@ function setupDfu(dev, entry, body) {
       out("flash").textContent = "Installed and verified.";
       out("flash").className = "state ok";
       step("flash", "done"); step("done", "done");
+      out("close").hidden = false;
       q('[data-step="done"]').scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (e) { fail("flash", e); }
   }));

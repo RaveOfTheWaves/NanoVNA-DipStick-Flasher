@@ -192,7 +192,10 @@ dialog {
 }
 dialog[open] { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
 dialog::backdrop { background: rgba(0, 0, 0, .8); backdrop-filter: blur(4px); }
-.close-row { float: right; margin: -.6rem -.9rem 0 0; }
+/* sticky so the ✕ stays in the corner while the steps scroll */
+.close-row { position: sticky; top: 0; z-index: 2; float: right; margin: -.6rem -.9rem 0 0; }
+.close-x { background: #0b0b0b; }
+.close-x:disabled { visibility: hidden; }
 #flow-title { font: 900 2rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--yellow); padding-right: 2rem; margin-bottom: .75rem; }
 .meta { color: var(--muted); font-size: .85rem; margin-bottom: .5rem; padding: .75rem .9rem; border: 1px solid var(--line); background: var(--panel-solid); }
 .meta code { color: var(--cyan); }
