@@ -44,8 +44,8 @@ Linux needs a udev rule for `0483:df11`. Both are explained in the install dialo
 npm run sync     # refresh public/firmware from GitHub (set GITHUB_TOKEN to avoid rate limits)
 npm test         # DfuSe simulation test
 npm run build:demo  # rebuild the demo's WebAssembly from the stable firmware tags (Docker)
-npm run dev      # build + wrangler dev
-npm run deploy   # sync + test + build + wrangler deploy
+npm run dev      # build + cf dev
+npm run deploy   # sync + test + build + cf deploy (sign in first with `npx cf auth login`)
 ```
 
 ## Continuous deployment
@@ -55,9 +55,11 @@ deploys it, and the workflow can also be run by hand from the Actions tab. It ne
 `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (made with Cloudflare's "Edit Cloudflare Workers" template).
 
 ## Hosting
-Cloudflare Workers Static Assets with no Worker script (see `wrangler.jsonc`). Static asset requests
+Cloudflare Workers Static Assets with no Worker script, deployed with Cloudflare's `cf` CLI (a dev dependency;
+run it as `npx cf`). The Worker is configured in `cloudflare.config.ts`. The assets directory is in `wrangler.config.ts`,
+because the project uses Wrangler as its bundler. Static asset requests
 are free and unlimited, and files may be up to 25 MiB each. The custom domain nanovna-dipstick.com is
-attached through `routes` with `custom_domain: true`.
+attached through `domains` in `cloudflare.config.ts`.
 
 ## Status
 The DFU code is tested only against the simulator. **A real flash on an H4/H has not been done yet**:
