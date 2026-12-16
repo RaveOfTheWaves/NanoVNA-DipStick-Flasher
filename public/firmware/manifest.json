@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-15T13:49:19.267Z",
+  "generated": "2026-12-16T13:00:20.922Z",
   "firmware": [
     {
       "device": "h4",
@@ -16,6 +16,21 @@
       "sha256": "915d098fd522ad47b05e26f6feee6630198be795a2846ce5ecb138d3d114e541",
       "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-1.17",
       "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.17"
+    },
+    {
+      "device": "h4",
+      "variant": "h4",
+      "variantLabel": "NanoVNA-H4",
+      "channel": "test",
+      "tag": "DT-1.17.1-test1",
+      "title": "DT-1.17.1 test 1 for the NanoVNA-H4 (test file)",
+      "date": "2026-12-16T10:29:41Z",
+      "file": "NanoVNA-H4_DipStick-DT-1.17.1-test1.bin",
+      "path": "/firmware/DT-1.17.1-test1/NanoVNA-H4_DipStick-DT-1.17.1-test1.bin",
+      "size": 145392,
+      "sha256": "f30aa1ead319bca8bbb75e8a528b1352ad507d1409442c12583369bea6cb3d63",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-1.17.1-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-1.17.1-test1"
     },
     {
       "device": "h",
