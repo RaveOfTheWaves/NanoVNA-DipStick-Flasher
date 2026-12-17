@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-17T12:58:34.069Z",
+  "generated": "2026-12-17T18:51:34.822Z",
   "firmware": [
     {
       "device": "h4",
@@ -127,15 +127,15 @@
       "variant": "fv3",
       "variantLabel": "F V3",
       "channel": "experimental",
-      "tag": "fv3-0.2",
-      "title": "DipStick for NanoVNA-F V3 V0.2 (experimental, not yet run on hardware)",
-      "date": "2026-12-11T21:46:49Z",
-      "file": "NanoVNA-FV3_DipStick-V0.2.bin",
-      "path": "/firmware/fv3-0.2/NanoVNA-FV3_DipStick-V0.2.bin",
-      "size": 150620,
-      "sha256": "d4c58a6876d0b328c33aa2b3d14691d394e9a59dbb525656e2e3794d037a10e7",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/fv3-0.2",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv3-0.2"
+      "tag": "fv3-0.3-test1",
+      "title": "DipStick V0.3 test 1 for the NanoVNA-F V3: reactance sign fix, newer screens (experimental test file)",
+      "date": "2026-12-17T15:41:06Z",
+      "file": "NanoVNA-FV3_DipStick-V0.3.bin",
+      "path": "/firmware/fv3-0.3-test1/NanoVNA-FV3_DipStick-V0.3.bin",
+      "size": 158384,
+      "sha256": "6eaeaafed70027acd62f4597fb8ca28e14e7166d6431e6c23f484f2e78102242",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/fv3-0.3-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv3-0.3-test1"
     }
   ]
 }
