@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-18T05:14:54.607Z",
+  "generated": "2026-12-18T12:38:04.097Z",
   "firmware": [
     {
       "device": "h4",
@@ -52,15 +52,15 @@
       "variant": "h-std",
       "variantLabel": "Standard (SD card support)",
       "channel": "test",
-      "tag": "lite-0.18-test2",
-      "title": "DipStick Lite 0.18 test 2 (2.8\" NanoVNA-H): Smith chart SD card fix, installer advice (test file)",
-      "date": "2026-12-17T20:39:32Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test2.bin",
-      "path": "/firmware/lite-0.18-test2/NanoVNA-H_DipStick-Lite-0.18-test2.bin",
-      "size": 91376,
-      "sha256": "202941dc6b81b6bbaaed18c7f758be3b5eceaa584c5d7056cd52abe03b3dbba5",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test2",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test2"
+      "tag": "lite-0.18-test3",
+      "title": "DipStick Lite 0.18 test 3 (2.8\" NanoVNA-H): start-up freeze fix, jog moves the target, installer retry (test file)",
+      "date": "2026-12-18T12:07:36Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test3.bin",
+      "path": "/firmware/lite-0.18-test3/NanoVNA-H_DipStick-Lite-0.18-test3.bin",
+      "size": 91524,
+      "sha256": "151f3cecb390fa3d49547ed2ae49b559afc76234ba94fe24f54c31a7f663227f",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test3",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test3"
     },
     {
       "device": "h",
@@ -82,15 +82,15 @@
       "variant": "h-smith",
       "variantLabel": "Smith chart (no SD card)",
       "channel": "test",
-      "tag": "lite-0.18-test2",
-      "title": "DipStick Lite 0.18 test 2 (2.8\" NanoVNA-H): Smith chart SD card fix, installer advice (test file)",
-      "date": "2026-12-17T20:39:32Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test2-smith.bin",
-      "path": "/firmware/lite-0.18-test2/NanoVNA-H_DipStick-Lite-0.18-test2-smith.bin",
-      "size": 86384,
-      "sha256": "8fc04a34642aded6f46e3e92a730054882a8ac78681cb7a956f8e3eb531bd3a6",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test2",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test2"
+      "tag": "lite-0.18-test3",
+      "title": "DipStick Lite 0.18 test 3 (2.8\" NanoVNA-H): start-up freeze fix, jog moves the target, installer retry (test file)",
+      "date": "2026-12-18T12:07:36Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test3-smith.bin",
+      "path": "/firmware/lite-0.18-test3/NanoVNA-H_DipStick-Lite-0.18-test3-smith.bin",
+      "size": 86532,
+      "sha256": "5d9065b6e59318c8ebdd994cbad483fec423d6864d514b359ede1439c25c6479",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test3",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test3"
     },
     {
       "device": "fv2",
