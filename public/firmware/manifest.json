@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-17T18:51:34.822Z",
+  "generated": "2026-12-18T05:14:54.607Z",
   "firmware": [
     {
       "device": "h4",
@@ -52,15 +52,15 @@
       "variant": "h-std",
       "variantLabel": "Standard (SD card support)",
       "channel": "test",
-      "tag": "lite-0.18-test1",
-      "title": "DipStick Lite 0.18 test 1 (2.8\" NanoVNA-H): Custom range, installer fix (test file)",
-      "date": "2026-12-17T09:53:47Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test1.bin",
-      "path": "/firmware/lite-0.18-test1/NanoVNA-H_DipStick-Lite-0.18-test1.bin",
+      "tag": "lite-0.18-test2",
+      "title": "DipStick Lite 0.18 test 2 (2.8\" NanoVNA-H): Smith chart SD card fix, installer advice (test file)",
+      "date": "2026-12-17T20:39:32Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test2.bin",
+      "path": "/firmware/lite-0.18-test2/NanoVNA-H_DipStick-Lite-0.18-test2.bin",
       "size": 91376,
-      "sha256": "74504fe34fd9466e9654e6252e51d5c9515cfb650e2708a11913aa7f75edb1ad",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test1",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test1"
+      "sha256": "202941dc6b81b6bbaaed18c7f758be3b5eceaa584c5d7056cd52abe03b3dbba5",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test2",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test2"
     },
     {
       "device": "h",
@@ -82,15 +82,15 @@
       "variant": "h-smith",
       "variantLabel": "Smith chart (no SD card)",
       "channel": "test",
-      "tag": "lite-0.18-test1",
-      "title": "DipStick Lite 0.18 test 1 (2.8\" NanoVNA-H): Custom range, installer fix (test file)",
-      "date": "2026-12-17T09:53:47Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test1-smith.bin",
-      "path": "/firmware/lite-0.18-test1/NanoVNA-H_DipStick-Lite-0.18-test1-smith.bin",
-      "size": 86240,
-      "sha256": "86bda3fa1add334fe4b85ac28398227fbf3dd10da35a268a965d4a107e68d0b1",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test1",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test1"
+      "tag": "lite-0.18-test2",
+      "title": "DipStick Lite 0.18 test 2 (2.8\" NanoVNA-H): Smith chart SD card fix, installer advice (test file)",
+      "date": "2026-12-17T20:39:32Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test2-smith.bin",
+      "path": "/firmware/lite-0.18-test2/NanoVNA-H_DipStick-Lite-0.18-test2-smith.bin",
+      "size": 86384,
+      "sha256": "8fc04a34642aded6f46e3e92a730054882a8ac78681cb7a956f8e3eb531bd3a6",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test2",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test2"
     },
     {
       "device": "fv2",
