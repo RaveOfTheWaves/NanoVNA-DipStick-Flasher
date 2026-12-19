@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-18T12:38:04.097Z",
+  "generated": "2026-12-19T16:59:03.837Z",
   "firmware": [
     {
       "device": "h4",
@@ -52,15 +52,15 @@
       "variant": "h-std",
       "variantLabel": "Standard (SD card support)",
       "channel": "test",
-      "tag": "lite-0.18-test3",
-      "title": "DipStick Lite 0.18 test 3 (2.8\" NanoVNA-H): start-up freeze fix, jog moves the target, installer retry (test file)",
-      "date": "2026-12-18T12:07:36Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test3.bin",
-      "path": "/firmware/lite-0.18-test3/NanoVNA-H_DipStick-Lite-0.18-test3.bin",
-      "size": 91524,
-      "sha256": "151f3cecb390fa3d49547ed2ae49b559afc76234ba94fe24f54c31a7f663227f",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test3",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test3"
+      "tag": "lite-0.18-test4",
+      "title": "DipStick Lite 0.18 test 4 (2.8\" NanoVNA-H): no ON TARGET at HIGH SWR, Tune Mode says NO CAL (test file)",
+      "date": "2026-12-19T12:25:45Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test4.bin",
+      "path": "/firmware/lite-0.18-test4/NanoVNA-H_DipStick-Lite-0.18-test4.bin",
+      "size": 91648,
+      "sha256": "55f3bab6857e3f20287652cb85f705ddbd47f5fbb7d7fb16c5406bc1cd667984",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test4",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test4"
     },
     {
       "device": "h",
@@ -82,15 +82,15 @@
       "variant": "h-smith",
       "variantLabel": "Smith chart (no SD card)",
       "channel": "test",
-      "tag": "lite-0.18-test3",
-      "title": "DipStick Lite 0.18 test 3 (2.8\" NanoVNA-H): start-up freeze fix, jog moves the target, installer retry (test file)",
-      "date": "2026-12-18T12:07:36Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test3-smith.bin",
-      "path": "/firmware/lite-0.18-test3/NanoVNA-H_DipStick-Lite-0.18-test3-smith.bin",
-      "size": 86532,
-      "sha256": "5d9065b6e59318c8ebdd994cbad483fec423d6864d514b359ede1439c25c6479",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test3",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test3"
+      "tag": "lite-0.18-test4",
+      "title": "DipStick Lite 0.18 test 4 (2.8\" NanoVNA-H): no ON TARGET at HIGH SWR, Tune Mode says NO CAL (test file)",
+      "date": "2026-12-19T12:25:45Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test4-smith.bin",
+      "path": "/firmware/lite-0.18-test4/NanoVNA-H_DipStick-Lite-0.18-test4-smith.bin",
+      "size": 86632,
+      "sha256": "3705679cec103cd60d721276c86f08bb5db07f53be94645768ab22276046b931",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test4",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test4"
     },
     {
       "device": "fv2",
