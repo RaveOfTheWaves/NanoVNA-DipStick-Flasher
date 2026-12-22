@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-19T16:59:03.837Z",
+  "generated": "2026-12-22T23:00:24.326Z",
   "firmware": [
     {
       "device": "h4",
@@ -52,15 +52,15 @@
       "variant": "h-std",
       "variantLabel": "Standard (SD card support)",
       "channel": "test",
-      "tag": "lite-0.18-test4",
-      "title": "DipStick Lite 0.18 test 4 (2.8\" NanoVNA-H): no ON TARGET at HIGH SWR, Tune Mode says NO CAL (test file)",
-      "date": "2026-12-19T12:25:45Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test4.bin",
-      "path": "/firmware/lite-0.18-test4/NanoVNA-H_DipStick-Lite-0.18-test4.bin",
-      "size": 91648,
-      "sha256": "55f3bab6857e3f20287652cb85f705ddbd47f5fbb7d7fb16c5406bc1cd667984",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test4",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test4"
+      "tag": "lite-0.18-test5",
+      "title": "DipStick Lite 0.18 test 5 (2.8\" NanoVNA-H): No load reads steadily (test file)",
+      "date": "2026-12-22T15:52:52Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test5.bin",
+      "path": "/firmware/lite-0.18-test5/NanoVNA-H_DipStick-Lite-0.18-test5.bin",
+      "size": 91680,
+      "sha256": "abc984d63183d4878feebfd99160dd288f26458464bb12dd277fb69efb098e73",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test5",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test5"
     },
     {
       "device": "h",
@@ -82,15 +82,15 @@
       "variant": "h-smith",
       "variantLabel": "Smith chart (no SD card)",
       "channel": "test",
-      "tag": "lite-0.18-test4",
-      "title": "DipStick Lite 0.18 test 4 (2.8\" NanoVNA-H): no ON TARGET at HIGH SWR, Tune Mode says NO CAL (test file)",
-      "date": "2026-12-19T12:25:45Z",
-      "file": "NanoVNA-H_DipStick-Lite-0.18-test4-smith.bin",
-      "path": "/firmware/lite-0.18-test4/NanoVNA-H_DipStick-Lite-0.18-test4-smith.bin",
-      "size": 86632,
-      "sha256": "3705679cec103cd60d721276c86f08bb5db07f53be94645768ab22276046b931",
-      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test4",
-      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test4"
+      "tag": "lite-0.18-test5",
+      "title": "DipStick Lite 0.18 test 5 (2.8\" NanoVNA-H): No load reads steadily (test file)",
+      "date": "2026-12-22T15:52:52Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.18-test5-smith.bin",
+      "path": "/firmware/lite-0.18-test5/NanoVNA-H_DipStick-Lite-0.18-test5-smith.bin",
+      "size": 86664,
+      "sha256": "699724be37e3cd4185bb7def2488102fbaf403f64e3884c4b43fbbe13c044412",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18-test5",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18-test5"
     },
     {
       "device": "fv2",
