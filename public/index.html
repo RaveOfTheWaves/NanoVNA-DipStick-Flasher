@@ -209,7 +209,7 @@
     <li data-step="mode">
       <h3>Put the unit in update mode</h3>
       <p class="mode-text"></p>
-      <p class="muted">The screen stays dark in update mode. Use a USB <em>data</em> cable, charge the unit first, and don't unplug it while flashing.</p>
+      <p class="muted">The screen stays dark in update mode. Use a USB <em>data</em> cable (on Windows 11, a USB 2.0 port or USB 2.0 hub is more reliable than USB-C), charge the unit first, and don't unplug it while flashing.</p>
     </li>
     <li data-step="connect">
       <h3>Connect</h3>
@@ -250,6 +250,14 @@ sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre></li>
       <button type="button" class="primary" data-act="flash" disabled>Install</button>
       <progress max="1" value="0"></progress>
       <span class="state" data-out="flash"></span>
+      <details class="help">
+        <summary>Install stalled or very slow?</summary>
+        <ul>
+          <li><strong>Keep the mouse moving while it installs.</strong> On some Windows 11 builds, the PC stretches the short waits between install steps when idle; moving the mouse or typing keeps it going (<a href="https://github.com/HamRadioDude/NanoVNA-DipStick/issues/352#issuecomment-7920319477" target="_blank" rel="noopener">issue #352</a>).</li>
+          <li><strong>Try a USB 2.0 port or a USB 2.0 hub.</strong> Direct USB-C ports on some Windows 11 machines can run very slowly or time out during DFU flashing (<a href="https://github.com/HamRadioDude/NanoVNA-DipStick/issues/351#issuecomment-7966197398" target="_blank" rel="noopener">issue #351</a>).</li>
+          <li><strong>Safe to retry:</strong> an interrupted install won't harm the unit. Update mode is built into the chip, so you can reconnect and run the install again, or try another computer.</li>
+        </ul>
+      </details>
     </li>
     <li data-step="done">
       <h3>Done</h3>
