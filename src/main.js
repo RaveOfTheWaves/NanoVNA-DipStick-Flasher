@@ -285,6 +285,8 @@ function setupDfu(dev, entry, body) {
       catch (e) { log(`Leave: ${e.message}. The firmware is written and verified; switch the unit off and on if it doesn't start.`); }
       await s.dfu.close();
       s.dfu = null;
+      hint.open = false;
+      hint.classList.remove("attn");
       out("flash").textContent = "Installed and verified.";
       out("flash").className = "state ok";
       step("flash", "done"); step("done", "done");
