@@ -55,6 +55,9 @@ export class DfuSe {
     this.layout = parseMemoryLayout(altName);
     if (!this.layout) throw new Error(`Not a DfuSe flash interface (descriptor: ${altName ?? "none"})`);
     this.log(`DFU interface ${this.intf} alt ${this.alt}: ${altName}`);
+    const hex = (n) => (n ?? 0).toString(16).padStart(4, "0");
+    this.log(`USB device ${hex(d.vendorId)}:${hex(d.productId)}, bootloader version ${d.deviceVersionMajor ?? "?"}.${d.deviceVersionMinor ?? 0}${d.deviceVersionSubminor ?? 0}, product "${d.productName ?? "?"}"`);
+    this.log(`Browser: ${globalThis.navigator?.userAgent ?? "unknown"}`);
     this.log(`Flash ${this.layout.size / 1024} KB at 0x${this.layout.start.toString(16)}, transfer size ${this.xfer}`);
     await this.#toIdle();
     return this.layout;
@@ -166,13 +169,23 @@ export class DfuSe {
     }
     const pages = this.layout.sectors.filter((s) => s.start < end && s.start + s.size > addr);
     if (pages.some((p) => !(p.flags & 2) || !(p.flags & 4))) throw new Error("Target area is not erasable/writable");
-    const total = pages.length + 2 * data.length; // erase pages + write bytes + verify bytes
+    // Each erased page counts as ERASE_WEIGHT units so the bar moves during erase (it is
+    // the slow, quiet phase); write and verify count one unit per byte.
+    const ERASE_WEIGHT = 1024;
+    const total = pages.length * ERASE_WEIGHT + 2 * data.length;
     let progress = 0;
-    const tick = (n, phase) => { progress += n; onProgress(progress, total, phase); };
+    const tick = (n, phase, detail) => { progress += n; onProgress(progress, total, phase, detail); };
 
     await this.#toIdle();
     this.log(`Erasing ${pages.length} pages (0x${addr.toString(16)}–0x${(pages.at(-1).start + pages.at(-1).size - 1).toString(16)}); the rest of flash is left as it is`);
-    for (const p of pages) { await this.#command(CMD_ERASE, p.start); tick(1, "erase"); }
+    let erased = 0;
+    for (const p of pages) {
+      await this.#command(CMD_ERASE, p.start);
+      erased++;
+      tick(ERASE_WEIGHT, "erase", { done: erased, total: pages.length });
+      if (erased % 10 === 0 && erased < pages.length) this.log(`Erased ${erased} of ${pages.length} pages`);
+    }
+    this.log(`Erase done (${pages.length} pages)`);
 
     this.log(`Writing ${data.length} bytes`);
     for (let off = 0; off < data.length; off += this.xfer) {

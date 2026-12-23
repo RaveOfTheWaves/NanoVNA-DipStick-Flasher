@@ -167,7 +167,7 @@ function setupDfu(dev, entry, body) {
   };
 
   q(".mode-text").textContent = d.mode;
-  q(".flash-text").innerHTML = `Writes <code>${esc(entry.file)}</code>. Only the space the firmware needs is erased; calibrations stored above it are left alone.`;
+  q(".flash-text").innerHTML = `Writes <code>${esc(entry.file)}</code>. Only the space the firmware needs is erased; calibrations stored above it are left alone. Installing usually takes under a minute, but on some computers (especially Windows 11 over USB-C) it can take several minutes: slow is not the same as stuck.`;
   q(".done-text").innerHTML = d.done;
   q(".dl").href = entry.path;
   q(".dl").download = entry.file;
@@ -263,10 +263,23 @@ function setupDfu(dev, entry, body) {
       }
       if (!confirm(`Install ${label} on this ${d.name}?\n\nDon't unplug the unit until it finishes.`)) { out("flash").textContent = ""; return; }
       const phases = { erase: "Erasing", write: "Writing", verify: "Verifying" };
-      await s.dfu.write(data, undefined, (n, t, ph) => {
-        bar.value = n / t;
-        out("flash").textContent = `${phases[ph]}… ${Math.round(100 * n / t)}%`;
-      });
+      const hint = q('[data-step="flash"] details.help');
+      let lastTick = Date.now(), hinted = false;
+      const watchdog = setInterval(() => {
+        if (hinted || Date.now() - lastTick < 20000) return;
+        hinted = true;
+        hint.open = true;
+        hint.classList.add("attn");
+        log("No progress for 20 seconds. Slow is not the same as stuck: see the help under the progress bar.");
+      }, 2000);
+      try {
+        await s.dfu.write(data, undefined, (n, t, ph, detail) => {
+          lastTick = Date.now();
+          bar.value = n / t;
+          const page = ph === "erase" && detail ? ` (page ${detail.done} of ${detail.total})` : "";
+          out("flash").textContent = `${phases[ph]}${page}… ${Math.round(100 * n / t)}%`;
+        });
+      } finally { clearInterval(watchdog); }
       log("Starting the new firmware");
       try { await s.dfu.leave(); }
       catch (e) { log(`Leave: ${e.message}. The firmware is written and verified; switch the unit off and on if it doesn't start.`); }
