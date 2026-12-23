@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-23T13:41:19.055Z",
+  "generated": "2026-12-23T22:53:20.660Z",
   "firmware": [
     {
       "device": "h4",
@@ -49,6 +49,21 @@
     },
     {
       "device": "h",
+      "variant": "h-std",
+      "variantLabel": "Standard (SD card support)",
+      "channel": "test",
+      "tag": "lite-0.19-test1",
+      "title": "DipStick Lite 0.19 test 1 (2.8\" NanoVNA-H)",
+      "date": "2026-12-23T20:28:32Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.19-test1.bin",
+      "path": "/firmware/lite-0.19-test1/NanoVNA-H_DipStick-Lite-0.19-test1.bin",
+      "size": 92516,
+      "sha256": "7c852af61bd1935a9dff57e6903c4e2e999635e925fda701ca6ca676e73651ba",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.19-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.19-test1"
+    },
+    {
+      "device": "h",
       "variant": "h-smith",
       "variantLabel": "Smith chart (no SD card)",
       "channel": "stable",
@@ -61,6 +76,21 @@
       "sha256": "699724be37e3cd4185bb7def2488102fbaf403f64e3884c4b43fbbe13c044412",
       "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.18",
       "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.18"
+    },
+    {
+      "device": "h",
+      "variant": "h-smith",
+      "variantLabel": "Smith chart (no SD card)",
+      "channel": "test",
+      "tag": "lite-0.19-test1",
+      "title": "DipStick Lite 0.19 test 1 (2.8\" NanoVNA-H)",
+      "date": "2026-12-23T20:28:32Z",
+      "file": "NanoVNA-H_DipStick-Lite-0.19-test1-smith.bin",
+      "path": "/firmware/lite-0.19-test1/NanoVNA-H_DipStick-Lite-0.19-test1-smith.bin",
+      "size": 87488,
+      "sha256": "4fb56049a7256efd2ff5ee718c4ca6ad543ee98aabac7fe53a0aa5f75ead8ef8",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/lite-0.19-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/lite-0.19-test1"
     },
     {
       "device": "fv2",
