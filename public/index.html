@@ -174,7 +174,7 @@
           Then it erases only the space the new firmware needs, writes it and reads it back to check.</li>
         <li><strong>F V2</strong> updates by copying a file named <code>update.bin</code> to the drive the unit shows. This page hands you the file with the right name and walks you through it.</li>
         <li>Files are exact copies of the GitHub releases. Each one shows its SHA-256 and is checked before flashing. Nothing is uploaded anywhere.</li>
-        <li>Flashing can't damage an H4 or H: update mode is built into the chip, so you can always flash again. Like any third-party firmware, you install it at your own risk.</li>
+        <li>Flashing can't brick an H4 or H: update mode is built into the chip, so you can always recover it (on a 2.8&Prime; H, leave the unit switched on if an install is interrupted so you can retry without opening the case for the BOOT0 pads). Like any third-party firmware, you install it at your own risk.</li>
       </ul>
     </div>
   </section>
@@ -255,7 +255,7 @@ sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre></li>
         <ul>
           <li><strong>Keep the mouse moving while it installs.</strong> On some Windows 11 builds, the PC stretches the short waits between install steps when idle; moving the mouse or typing keeps it going (<a href="https://github.com/HamRadioDude/NanoVNA-DipStick/issues/352#issuecomment-7920319477" target="_blank" rel="noopener">issue #352</a>).</li>
           <li><strong>Try a USB 2.0 port or a USB 2.0 hub.</strong> Direct USB-C ports on some Windows 11 machines can run very slowly or time out during DFU flashing (<a href="https://github.com/HamRadioDude/NanoVNA-DipStick/issues/351#issuecomment-7966197398" target="_blank" rel="noopener">issue #351</a>).</li>
-          <li><strong>Safe to retry:</strong> an interrupted install won't harm the unit. Update mode is built into the chip, so you can reconnect and run the install again, or try another computer.</li>
+          <li class="retry-text"></li>
         </ul>
       </details>
     </li>

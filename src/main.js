@@ -11,9 +11,9 @@ const DEVICES = {
     manual: `${REPO}/blob/main/doc/DipStick-User-Manual.pdf`,
     mode: "From DipStick: Settings → Firmware update (press twice). From the stock firmware: CONFIG → EXPERT SETTINGS → DFU → RESET AND ENTER DFU. Or hold the jog button in while switching on.",
     notes: [
-      ["warn", `Installing DT-1.16 over the <strong>stock</strong> firmware erases the factory calibration (<a href="${REPO}/issues/127">issue #127</a>). The backup in step 3 keeps a copy of it.`],
       ["note", "Never flash an H file onto an H4: the screen stays blank (flash the right file to fix it)."],
     ],
+    retry: `<strong>Safe to retry:</strong> an interrupted install won't harm the H4. Update mode is built into the chip, so you can reconnect and run the install again, or try another computer.`,
     done: `Switch the H4 off and on. Check <strong>Settings → Generator chip</strong> matches your unit (most are MS5351; hardware 4.4_ZK is SWC5351), because updates can reset it. Then calibrate the ranges you use: Main menu → Calibrate.`,
   },
   h: {
@@ -24,6 +24,7 @@ const DEVICES = {
       ["note", "<strong>Two files: pick one.</strong> Standard keeps SD card support; Smith adds the Smith chart and drops SD support (the chip has no room for both). If your H has a card slot, take the card out for the Smith file. Swapping between them keeps your calibrations."],
       ["note", "Never flash the H4 file onto an H."],
     ],
+    retry: `<strong>Do not switch the H off if an install is interrupted:</strong> leave the unit switched on, plug the cable back in and run the install again. Once erasing has started, switching a 2.8&Prime; H off means you'll have to open the case and bridge the BOOT0 pads to re-enter update mode.`,
     done: `Switch the H off and on. Calibrations already saved are kept. DipStick Lite uses slots 0 (HF ALL), 1 (VHF/UHF) and 2 (LoRa/33cm): calibrate each range you use before trusting a reading.`,
   },
   fv2: {
@@ -168,6 +169,7 @@ function setupDfu(dev, entry, body) {
 
   q(".mode-text").textContent = d.mode;
   q(".flash-text").innerHTML = `Writes <code>${esc(entry.file)}</code>. Only the space the firmware needs is erased; calibrations stored above it are left alone. Installing usually takes under a minute, but on some computers (especially Windows 11 over USB-C) it can take several minutes: slow is not the same as stuck.`;
+  q(".retry-text").innerHTML = d.retry;
   q(".done-text").innerHTML = d.done;
   q(".dl").href = entry.path;
   q(".dl").download = entry.file;
