@@ -1,4 +1,4 @@
-import { DfuSe, DFU_FILTER } from "./dfu.js";
+import { DfuSe, DFU_FILTER, isDfuFile, isIntelHex, parseDfuFile } from "./dfu.js";
 import { betaNotice } from "./beta.js";
 
 const REPO = "https://github.com/HamRadioDude/NanoVNA-DipStick";
@@ -37,7 +37,7 @@ const DEVICES = {
     rev: {
       "fv2-revd": "This is the <strong>Rev.D</strong> build. The stock firmware's About screen shows the board on its Hardware line: use this file only if it says Rev.D.",
       "fv2-revc": "This is the <strong>Rev.C</strong> build (Rev.C boards have less RAM; the Rev.D file stops at <code>Running APP...</code> on them). Use it only if the stock firmware's About screen says Rev.C.",
-      fv3: `This is the experimental <strong>F V3</strong> build. It has only run on a few units. Read the <a href="${REPO}/blob/main/NANOVNA_F_V2/README.md#nanovna-f-v3-experimental-build">V3 notes</a> before installing.`,
+      fv3: `This is the <strong>F V3</strong> build. Read the <a href="${REPO}/blob/main/NANOVNA_F_V2/README.md#nanovna-f-v3-experimental-build">V3 notes</a> before installing.`,
     },
   },
 };
@@ -52,8 +52,12 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 function versionOf(e) {
-  return e.file.replace(/^[^_]+_/, "").replace(/\.bin$/, "").replace(/^DipStick-/, "")
-    .replace(/-smith/, "").replace(/-test(\d+)/, " test $1").replace(/^Lite-/, "Lite ");
+  if (e.version) return e.version;
+  let v = e.file.replace(/^[^_]+_/, "").replace(/\.(?:dfu|bin)$/i, "").replace(/^DipStick-/, "")
+    .replace(/-smith/i, "").replace(/^Lite-/, "Lite ");
+  return e.channel === "stable"
+    ? v.replace(/-(?:test|t|rc)\d+$/i, "")
+    : v.replace(/-(?:test|t)(\d+)$/i, " test $1").replace(/-rc(\d+)$/i, " RC$1");
 }
 function optionLabel(e, multiVariant) {
   const v = versionOf(e);
@@ -87,7 +91,7 @@ async function loadCatalog() {
       sel.append(og);
     }
     if (!entries.length) { sel.append(new Option("No builds yet", "")); $(".install", card).disabled = true; }
-    selected[dev] = entries[0];
+    selected[dev] = sel.value === "" ? null : catalog[+sel.value];
     sel.addEventListener("change", () => { selected[dev] = catalog[+sel.value]; });
   }
 }
@@ -167,15 +171,23 @@ function setupDfu(dev, entry, body) {
     q("details.log").open = true;
   };
 
+  const isEntryDfu = entry.format === "dfu" || /\.dfu$/i.test(entry.file);
+  const defaultFlashText = isEntryDfu
+    ? `Writes <code>${esc(entry.file)}</code>. Only the pages each firmware part covers are erased; factory and DipStick calibrations in between and above are left alone. Installing usually takes under a minute, but on some computers (especially Windows 11 over USB-C) it can take several minutes: slow is not the same as stuck.`
+    : `Writes <code>${esc(entry.file)}</code>. Only the space the firmware needs is erased; calibrations stored above it are left alone. Installing usually takes under a minute, but on some computers (especially Windows 11 over USB-C) it can take several minutes: slow is not the same as stuck.`;
+
   q(".mode-text").textContent = d.mode;
-  q(".flash-text").innerHTML = `Writes <code>${esc(entry.file)}</code>. Only the space the firmware needs is erased; calibrations stored above it are left alone. Installing usually takes under a minute, but on some computers (especially Windows 11 over USB-C) it can take several minutes: slow is not the same as stuck.`;
+  q(".flash-text").innerHTML = defaultFlashText;
   q(".retry-text").innerHTML = d.retry;
   q(".done-text").innerHTML = d.done;
   q(".dl").href = entry.path;
   q(".dl").download = entry.file;
+  q(".dl").textContent = isEntryDfu ? "Download the .dfu" : "Download the .bin";
   q(".cmds").textContent =
     `dfu-util -d 0483:df11 -a 0 -s 0x08000000:${d.flashSize} -U ${d.backupName}.bin\n` +
-    `dfu-util -d 0483:df11 -a 0 -s 0x08000000:leave -D ${entry.file}`;
+    (isEntryDfu
+      ? `dfu-util -d 0483:df11 -a 0 -D ${entry.file}`
+      : `dfu-util -d 0483:df11 -a 0 -s 0x08000000:leave -D ${entry.file}`);
 
   if (!hasUsb) {
     btn("connect").disabled = true;
@@ -199,10 +211,27 @@ function setupDfu(dev, entry, body) {
   btn("override").addEventListener("change", refresh);
   btn("file").addEventListener("change", async (ev) => {
     const f = ev.target.files[0];
-    s.custom = f ? { name: f.name, data: new Uint8Array(await f.arrayBuffer()) } : null;
-    q(".flash-text").innerHTML = s.custom
-      ? `Writes your file <code>${esc(s.custom.name)}</code> (${(s.custom.data.length / 1024).toFixed(1)} KB) to the start of flash.`
-      : `Writes <code>${esc(entry.file)}</code>.`;
+    if (!f) {
+      s.custom = null;
+      q(".flash-text").innerHTML = defaultFlashText;
+      return;
+    }
+    const data = new Uint8Array(await f.arrayBuffer());
+    s.custom = { name: f.name, data };
+    if (/\.dfu$/i.test(f.name) || isDfuFile(data)) {
+      try {
+        const parsed = parseDfuFile(data);
+        const elems = parsed.targets.filter((t) => t.alt === 0).flatMap((t) => t.elements);
+        const bytes = elems.reduce((sum, e) => sum + e.data.length, 0);
+        q(".flash-text").innerHTML = `Writes your DfuSe file <code>${esc(f.name)}</code> (${elems.length} ${elems.length === 1 ? "part" : "parts"}, ${(bytes / 1024).toFixed(1)} KB); flash outside those parts is left alone.`;
+      } catch (err) {
+        q(".flash-text").innerHTML = `Selected <code>${esc(f.name)}</code>, but it does not look like a valid DfuSe file (${esc(err.message)}).`;
+      }
+    } else if (/\.hex$/i.test(f.name) || isIntelHex(data)) {
+      q(".flash-text").innerHTML = `Selected <code>${esc(f.name)}</code>. Intel HEX (.hex) files are not supported here; pick a <code>.dfu</code> or <code>.bin</code> file instead.`;
+    } else {
+      q(".flash-text").innerHTML = `Writes your file <code>${esc(f.name)}</code> (${(data.length / 1024).toFixed(1)} KB) to the start of flash.`;
+    }
   });
 
   btn("connect").addEventListener("click", () => busy(async () => {
@@ -263,6 +292,10 @@ function setupDfu(dev, entry, body) {
         if (hash !== entry.sha256) throw new Error("Downloaded file's SHA-256 doesn't match the release. Not flashing.");
         log(`Firmware ${label}: SHA-256 OK`);
       }
+      if (/\.hex$/i.test(label) || isIntelHex(data)) {
+        throw new Error("Intel HEX (.hex) files are not supported here; pick a .dfu or .bin file instead.");
+      }
+      const useDfu = /\.dfu$/i.test(label) || isDfuFile(data);
       if (!confirm(`Install ${label} on this ${d.name}?\n\nDon't unplug the unit until it finishes.`)) { out("flash").textContent = ""; return; }
       const phases = { erase: "Erasing", write: "Writing", verify: "Verifying" };
       const hint = q('[data-step="flash"] details.help');
@@ -274,13 +307,15 @@ function setupDfu(dev, entry, body) {
         hint.classList.add("attn");
         log("No progress for 20 seconds. Slow is not the same as stuck: see the help under the progress bar.");
       }, 2000);
+      const onProgress = (n, t, ph, detail) => {
+        lastTick = Date.now();
+        bar.value = n / t;
+        const page = ph === "erase" && detail ? ` (page ${detail.done} of ${detail.total})` : "";
+        out("flash").textContent = `${phases[ph]}${page}… ${Math.round(100 * n / t)}%`;
+      };
       try {
-        await s.dfu.write(data, undefined, (n, t, ph, detail) => {
-          lastTick = Date.now();
-          bar.value = n / t;
-          const page = ph === "erase" && detail ? ` (page ${detail.done} of ${detail.total})` : "";
-          out("flash").textContent = `${phases[ph]}${page}… ${Math.round(100 * n / t)}%`;
-        });
+        if (useDfu) await s.dfu.writeDfu(data, onProgress);
+        else await s.dfu.write(data, undefined, onProgress);
       } finally { clearInterval(watchdog); }
       log("Starting the new firmware");
       try { await s.dfu.leave(); }

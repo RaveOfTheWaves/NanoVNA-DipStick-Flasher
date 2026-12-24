@@ -40,6 +40,10 @@ const NOTES = {
   ADV: ["Advanced", "Smith and R + jX charts and Coax Test, for when you want more than SWR."],
   HF: ["HF overview", "SWR across every HF band at once."],
   SMITH: ["Smith chart", "Impedance across the sweep."],
+  CUSTOM: ["Custom range", "Enter any start and stop frequency outside the preset bands."],
+  FILTER: ["Filter Check", "Measure passband loss and rejection through a filter between PORT 1 and PORT 2."],
+  CHOKE: ["Choke Check", "Measure common-mode choking impedance in dB across amateur bands."],
+  PC: ["PC mode", "A program on the computer is controlling the unit over USB."],
 };
 
 const TASKS = [

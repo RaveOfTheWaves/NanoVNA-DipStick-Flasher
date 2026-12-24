@@ -47,8 +47,18 @@ assemble() {   # tag, simulator file, output name, [extra define]
 }
 
 views() {   # source file, enum prefix -> JSON array of the screen names, in the firmware's order
-  grep -m1 -o "enum *{ *${2}MENU[^}]*}" "$1" | sed -E "s/enum *\{ *//; s/ *\}//; s/${2}//g; s/ //g" |
-    node -e 'let s = ""; process.stdin.on("data", d => s += d).on("end", () => console.log(JSON.stringify(s.trim().split(","))))'
+  node -e '
+    const fs = require("node:fs");
+    const src = fs.readFileSync(process.argv[1], "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/[^\n]*/g, "");
+    const pfx = process.argv[2];
+    const re = new RegExp(`enum\\s*\\{\\s*(${pfx}MENU[^}]*)\\}`);
+    const m = re.exec(src);
+    if (!m) { console.error(`could not find ${pfx}MENU enum in ${process.argv[1]}`); process.exit(1); }
+    const names = m[1].split(",").map((s) => s.trim().replace(new RegExp(`^${pfx}`), "")).filter(Boolean);
+    console.log(JSON.stringify(names));
+  ' "$1" "$2"
 }
 
 H4_TAG=$(stable_tag h4)

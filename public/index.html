@@ -136,7 +136,7 @@
       <img src="/img/nanovna-fv2.webp" width="443" height="640" alt="Outline drawing of the NanoVNA-F V2">
       <h2>NanoVNA-F V2</h2>
       <p class="spec">4.3&Prime; screen · up to 3 GHz · SYSJOINT</p>
-      <p class="summary">Experimental port for the F V2 (Rev.C and Rev.D), with a build for the F V3.</p>
+      <p class="summary">DipStick for the F V2 (Rev.C and Rev.D), with a build for the F V3.</p>
       <label class="build">Build <select aria-label="NanoVNA-F V2 build"></select></label>
       <button class="primary install" type="button">Install on F V2</button>
     </article>
@@ -244,8 +244,8 @@ sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre></li>
       <p class="flash-text"></p>
       <details class="custom">
         <summary>Flash a file from this computer instead (for example a backup)</summary>
-        <input type="file" accept=".bin" data-act="file">
-        <p class="muted">A backup restores the unit exactly, including calibrations. Only use files made for this model.</p>
+        <input type="file" accept=".bin,.dfu" data-act="file">
+        <p class="muted">A backup (.bin) restores the unit exactly, including calibrations. You can also flash a .dfu firmware file. Only use files made for this model.</p>
       </details>
       <button type="button" class="primary" data-act="flash" disabled>Install</button>
       <progress max="1" value="0"></progress>
@@ -268,7 +268,7 @@ sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre></li>
   <details class="log"><summary>Log</summary><pre data-out="log"></pre></details>
   <details class="fallback">
     <summary>Prefer the command line? (dfu-util)</summary>
-    <p><a class="dl" download>Download the .bin</a>, then:</p>
+    <p><a class="dl" download>Download the firmware</a>, then:</p>
     <pre class="cmds"></pre>
   </details>
 </template>

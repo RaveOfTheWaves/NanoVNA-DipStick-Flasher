@@ -5,7 +5,7 @@ firmware by Ham Radio Dude on a NanoVNA, from the browser.
 
 | Device | Chip | How the site installs it |
 |---|---|---|
-| NanoVNA-H4 (primary) | STM32F303 | WebUSB DFU (DfuSe): backup 256 KB → erase only the pages the image covers → write → verify → leave |
+| NanoVNA-H4 (primary) | STM32F303 | WebUSB DFU (DfuSe): backup 256 KB → parse two-part `.dfu` (or `.bin`) → erase only covered pages (leaving stock calibration at `0x08023800` and DipStick slots untouched) → write → verify → leave |
 | NanoVNA-H (DipStick Lite) | STM32F072 | Same, 128 KB backup; Standard (SD) or Smith file |
 | NanoVNA-F V2 / F V3 | — | No USB flashing protocol: the file downloads as `update.bin`, then guided copy to the unit's update drive |
 
@@ -14,8 +14,8 @@ banner, a plain download and the equivalent `dfu-util` commands. Windows needs t
 Linux needs a udev rule for `0483:df11`. Both are explained in the install dialog.
 
 ## Layout
-- `src/dfu.js`: a dependency-free DfuSe client (set-address 0x21, page erase 0x41, DNLOAD/UPLOAD
-  blocks ≥ 2, `:leave`). Partial-page erase keeps the calibration stored at the top of flash, as dfu-util does.
+- `src/dfu.js`: a dependency-free DfuSe client (`.dfu` multi-element parser with CRC-32 check, set-address 0x21, page erase 0x41, DNLOAD/UPLOAD
+  blocks ≥ 2, `:leave`). Partial-page erase keeps both the stock calibration slot (`0x08023800` between H4 Part A and Part B) and DipStick's calibration slots untouched, as dfu-util does.
 - `src/main.js`: the UI. Device cards, build dropdowns from the manifest, and the install dialog.
   Deep links are `/#install-h4`, `/#install-h` and `/#install-fv2`.
 - `public/`: `index.html`, `style.css`, `img/` (WebP device art and the dark-topo background), `fonts/`
@@ -23,8 +23,10 @@ Linux needs a udev rule for `0483:df11`. Both are explained in the install dialo
   `_headers` (CSP, `Permissions-Policy: usb=(self)`, caching) and `firmware/` (generated).
 - `scripts/sync-releases.mjs`: mirrors firmware from GitHub releases into `public/firmware/<tag>/`.
   It checks every file against the release asset's SHA-256 and writes `manifest.json`. For each variant
-  it keeps the newest stable build plus any newer pre-release ("test"). A variant with no stable
-  release keeps its newest build as "experimental". Zip kits and probe/check/LCD-test tools are skipped.
+  it classifies Stable vs Test using GitHub's `release.prerelease` flag (not `-test` in the filename,
+  since promoted releases keep their test filename byte-for-byte), keeping the newest stable build plus
+  any newer pre-release ("test"). A variant with no stable release keeps its newest build as "experimental".
+  Zip kits, single-issue debug builds and probe/check/LCD-test tools are skipped.
   Classification is by file-name regex in `RULES`, so a new naming scheme upstream means editing `RULES`.
 - `scripts/test-dfu.mjs`: runs `dfu.js` against a simulated STM32 DfuSe bootloader. It checks the
   backup, erasing only the pages needed, that the calibration area is untouched, verify, and leave.
