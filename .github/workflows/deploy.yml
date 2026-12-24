@@ -1,6 +1,6 @@
 # Keeps nanovna-dipstick.com in step with DipStick releases.
 #
-# - Schedule (every 6 hours): mirror the firmware from HamRadioDude/NanoVNA-DipStick.
+# - Schedule (every 2 hours): mirror the firmware from HamRadioDude/NanoVNA-DipStick.
 #   If the builds changed, commit them to main and deploy. Otherwise do nothing.
 #   Another repo's releases can't trigger a workflow here, so this polls.
 # - Push to main (site files): test, build and deploy.
@@ -11,7 +11,7 @@ name: Sync and deploy
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */2 * * *"
   push:
     branches: [main]
     paths:
