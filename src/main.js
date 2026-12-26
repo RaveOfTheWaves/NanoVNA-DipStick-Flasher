@@ -1,5 +1,4 @@
 import { DfuSe, DFU_FILTER, isDfuFile, isIntelHex, parseDfuFile } from "./dfu.js";
-import { betaNotice } from "./beta.js";
 
 const REPO = "https://github.com/HamRadioDude/NanoVNA-DipStick";
 const CONTRIB = `${REPO}/blob/main/CONTRIBUTING.md`;
@@ -343,8 +342,8 @@ for (const card of document.querySelectorAll(".device")) {
     openFlow(dev);
   });
 }
-// A deep link (#install-h4) opens its install steps after the beta notice is dismissed.
-Promise.all([loadCatalog(), betaNotice()]).then(() => {
+// A deep link (#install-h4) opens its install steps once the catalog has loaded.
+loadCatalog().then(() => {
   const m = /^#install-(h4|h|fv2)$/.exec(location.hash);
   if (m) openFlow(m[1]);
 });

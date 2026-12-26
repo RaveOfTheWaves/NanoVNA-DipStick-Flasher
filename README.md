@@ -3,6 +3,13 @@
 A static site (nanovna-dipstick.com) that installs [DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick)
 firmware by Ham Radio Dude on a NanoVNA, from the browser.
 
+> **Use a USB-A cable, or a USB 2.0 port or hub, while flashing.** Because of the MCU in these units, a
+> USB-C to USB-C connection can make flashing very slow (and on some Windows 11 machines it can stall or
+> time out). Plug the unit into a USB-A port with an A-to-C cable, or put a USB 2.0 hub between the
+> computer and the unit. Installing usually takes under a minute, but on some computers (especially
+> Windows 11 over USB-C) it can take several minutes: slow is not the same as stuck. If it stalls, switch to a
+> USB-A or USB 2.0 connection and try again (an interrupted install won't harm the unit).
+
 | Device | Chip | How the site installs it |
 |---|---|---|
 | NanoVNA-H4 (primary) | STM32F303 | WebUSB DFU (DfuSe): backup 256 KB → parse two-part `.dfu` (or `.bin`) → erase only covered pages (leaving stock calibration at `0x08023800` and DipStick slots untouched) → write → verify → leave |
@@ -62,6 +69,8 @@ are free and unlimited, and files may be up to 25 MiB each. The custom domain na
 attached through `routes` with `custom_domain: true`.
 
 ## Status
-The DFU code is tested only against the simulator. **A real flash on an H4/H has not been done yet**:
-test on hardware before announcing the site. If the H4 bootloader reports a different flash size than
-expected (256 KB on H4, 128 KB on H), the page warns and needs an explicit override.
+Stable. If the H4 bootloader reports a different flash size than expected (256 KB on H4, 128 KB on H), the page
+warns and needs an explicit override.
+
+Report problems on the [issue tracker](https://github.com/RaveOfTheWaves/NanoVNA-DipStick-Flasher/issues).
+For install stalls, include the install dialog's Log: it records the USB IDs, bootloader version and browser.

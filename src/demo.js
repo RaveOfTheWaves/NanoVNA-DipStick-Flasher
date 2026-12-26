@@ -1,4 +1,3 @@
-import { betaNotice } from "./beta.js";
 
 // Demo page: runs the released DipStick firmware (compiled from the firmware's own PC simulator,
 // see scripts/build-demo.sh) in the browser, with the jog switch, touch screen and PORT 1 on the page.
@@ -180,4 +179,3 @@ function init() {
 }
 
 init();
-betaNotice();
