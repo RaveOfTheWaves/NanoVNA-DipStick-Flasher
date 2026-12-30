@@ -1,6 +1,6 @@
 {
   "repo": "HamRadioDude/NanoVNA-DipStick",
-  "generated": "2026-12-24T17:28:08.202Z",
+  "generated": "2026-12-30T23:22:04.133Z",
   "firmware": [
     {
       "device": "h4",
@@ -18,6 +18,23 @@
       "sha256": "4fde58ea8e9fd222e73244f35e9c7371d1c7c4057ce8c4c06bcc1f106f245375",
       "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-2.01",
       "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-2.01"
+    },
+    {
+      "device": "h4",
+      "variant": "h4",
+      "variantLabel": "NanoVNA-H4",
+      "channel": "test",
+      "version": "DT-2.02 test 1",
+      "format": "dfu",
+      "tag": "DT-2.02-test1",
+      "title": "DipStick DT-2.02 test 1 (NanoVNA-H4): eight fixes, and |Z| and phase at the marker (test build)",
+      "date": "2026-12-30T14:43:03Z",
+      "file": "NanoVNA-H4_DipStick-DT-2.02-test1.dfu",
+      "path": "/firmware/DT-2.02-test1/NanoVNA-H4_DipStick-DT-2.02-test1.dfu",
+      "size": 163773,
+      "sha256": "5a8725dcddc59fa7f33c13251b2ff6d950713eb045184ea29d3ee7c03d8e8ce9",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/DT-2.02-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/DT-2.02-test1"
     },
     {
       "device": "h",
@@ -106,6 +123,23 @@
     },
     {
       "device": "fv2",
+      "variant": "fv2-revd",
+      "variantLabel": "F V2 Rev.D",
+      "channel": "test",
+      "version": "V2.1 test 1",
+      "format": "bin",
+      "tag": "fv2-2.1-test1",
+      "title": "NanoVNA-F V2 Rev.D: DipStick 2.1 test 1 (eight fixes, and |Z| and phase at the marker) (test build)",
+      "date": "2026-12-30T15:11:24Z",
+      "file": "NanoVNA-FV2_DipStick-V2.1-test1.bin",
+      "path": "/firmware/fv2-2.1-test1/NanoVNA-FV2_DipStick-V2.1-test1.bin",
+      "size": 194472,
+      "sha256": "cc240753d9c3b983d88022f1cd5dcec8ad811ee7f482df5b267297c7c1f13c5e",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/fv2-2.1-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv2-2.1-test1"
+    },
+    {
+      "device": "fv2",
       "variant": "fv2-revc",
       "variantLabel": "F V2 Rev.C",
       "channel": "stable",
@@ -154,6 +188,23 @@
       "sha256": "15d026f5b28b425eba86bfd984d711dcdb398f6866042728fda658fde27b3c28",
       "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/fv3-2.0",
       "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv3-2.0"
+    },
+    {
+      "device": "fv2",
+      "variant": "fv3",
+      "variantLabel": "F V3",
+      "channel": "test",
+      "version": "V2.1 test 1",
+      "format": "bin",
+      "tag": "fv3-2.1-test1",
+      "title": "NanoVNA-F V3: DipStick 2.1 test 1 (eight fixes, and |Z| and phase at the marker) (test build)",
+      "date": "2026-12-30T15:11:30Z",
+      "file": "NanoVNA-FV3_DipStick-V2.1-test1.bin",
+      "path": "/firmware/fv3-2.1-test1/NanoVNA-FV3_DipStick-V2.1-test1.bin",
+      "size": 183840,
+      "sha256": "27bc74acea25a280b73c1be914120e684b9cbe17229fcfcc56db5cabd527e659",
+      "releaseUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/fv3-2.1-test1",
+      "sourceUrl": "https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv3-2.1-test1"
     }
   ]
 }
