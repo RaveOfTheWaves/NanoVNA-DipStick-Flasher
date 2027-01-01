@@ -7,12 +7,13 @@
     "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --outfile=public/app.js && esbuild src/demo.js --bundle --minify --format=iife --target=es2022 --outfile=public/demo/demo.js",
     "build:demo": "scripts/build-demo.sh",
     "test": "node scripts/test-dfu.mjs",
-    "dev": "npm run build && wrangler dev",
-    "deploy": "npm run sync && npm test && npm run build && wrangler deploy"
+    "dev": "npm run build && cf dev",
+    "deploy": "npm run sync && npm test && npm run build && cf deploy"
   },
   "keywords": [],
   "type": "module",
   "devDependencies": {
+    "cf": "^1.1.0",
     "esbuild": "^0.28.2",
     "wrangler": "^4.173.1"
   },

@@ -1,5 +1,6 @@
 node_modules
 .wrangler
+.cloudflare
 public/app.js
 artifacts
 public/demo/demo.js
